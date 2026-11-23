@@ -66,6 +66,19 @@ describe('stagebeta-only deploy', () => {
 		assert.match(docs, /SERVER_SSH_KEY is present on this repo/);
 	});
 
+	it('runs the suite only on main, once, through deploy', () => {
+		// Owner decision 2026-11-23: CI runs only on pushes to the default
+		// branch. deploy.yml runs on push to main and calls tests.yml, so
+		// tests.yml carries no push or pull_request trigger of its own (that
+		// would run the suite twice on the same commit, or on branches).
+		const on = tests.match(/\non:\n((?:[ \t]+[^\n]*\n|\s*\n)+)/);
+		assert.ok(on, 'expected an on: block in tests.yml');
+		assert.match(on[1], /workflow_call:/);
+		assert.doesNotMatch(on[1], /pull_request/);
+		assert.doesNotMatch(on[1], /push:/);
+		assert.match(deploy, /uses:\s*\.\/\.github\/workflows\/tests\.yml/);
+	});
+
 	it('refuses www and bakes stagebeta origins into the Next build', () => {
 		assert.match(deploy, /SERVER_HOST looks like production/);
 		assert.match(deploy, /stagebeta-only/);

@@ -135,7 +135,9 @@ The rules, in order of importance:
 
 `npm run audit:seo` (`scripts/seo-audit.mjs`) boots the build and reads the HTML
 with **no JavaScript executed** — the way Googlebot, the Semrush crawler, and
-every social and AI crawler read it. CI runs it on every PR after the build.
+every social and AI crawler read it. CI runs it after the build on every push to `main`
+(deploy's gate; owner decision 2026-11-23: branches and PRs get no CI run, so
+run `npm test` and the audit yourself before pushing a branch).
 
 It exists because the Aug 2026 Semrush Site Audit found 131 errors that nothing
 in this repo could see. Every one was in generated output that compiled cleanly

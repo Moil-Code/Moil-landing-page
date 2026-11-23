@@ -1,11 +1,17 @@
 name: Tests
 
-# Callable by the deploy workflow (`uses: ./.github/workflows/tests.yml`) and
-# run on its own for every pull request. The deploy `needs:` this, so a red
-# suite means nothing reaches the server.
+# Callable by the deploy workflow (`uses: ./.github/workflows/tests.yml`). The
+# deploy `needs:` this, so a red suite means nothing reaches the server.
+#
+# Owner decision 2026-11-23: CI runs ONLY on pushes to the default branch
+# (main); branches and pull requests get no run. There is deliberately NO
+# `push: [main]` trigger here: deploy.yml already runs on every push to main
+# and calls this workflow as its gate, so a push trigger would run the same
+# suite twice on the same commit. workflow_dispatch runs it by hand on any
+# branch. Rollback: restore `pull_request:`.
 on:
-  pull_request:
   workflow_call:
+  workflow_dispatch:
 
 jobs:
   test:

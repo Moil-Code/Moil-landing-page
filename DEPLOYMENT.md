@@ -9,7 +9,7 @@ page to **stagebeta**, not to www.moilapp.com / moilapp.com.
   onto this repo (`environment: production`, `deploy-landing-production`,
   `SSM_INSTANCE_ID`) is gone.
 
-Push or merge to `main` does **not** deploy. Tests still run on every PR.
+Push or merge to `main` does **not** deploy. Tests run only on pushes to `main` (owner decision 2026-11-23), as deploy's gate; branches and PRs get no CI run.
 A human (CoS) merges; a human then **Actions → Deploy to stagebeta → Run
 workflow** once the SSH secrets exist.
 
@@ -22,7 +22,7 @@ A failed health check rolls back (rebuilds the previous commit).
 | File | Role |
 |---|---|
 | `.github/workflows/deploy.yml` | push to `main` + `workflow_dispatch`, SSH, `environment: staging` |
-| `.github/workflows/tests.yml` | The gate (`workflow_call`ed by deploy; also on every PR) |
+| `.github/workflows/tests.yml` | The gate (`workflow_call`ed by deploy on every push to `main`; `workflow_dispatch` by hand; no PR or branch runs since 2026-11-23) |
 | `.github/deploy.sh` | Everything that happens **on the server** |
 | `ecosystem.config.js` | The PM2 process definition |
 | `scripts/indexnow.mjs` | Runs after a healthy reload when `INDEXNOW_SUBMIT=1` is set on the host: submits the served sitemap's URLs to IndexNow (Bing, Yandex, Naver, Seznam). Off by default because stagebeta's sitemap lists production URLs. `npm run indexnow -- --dry-run` prints the payload. The key file `public/<key>.txt` must be served at `https://www.moilapp.com/<key>.txt`. |
