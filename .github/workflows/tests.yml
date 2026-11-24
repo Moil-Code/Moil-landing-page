@@ -13,10 +13,21 @@ on:
   workflow_call:
   workflow_dispatch:
 
+# Every run gets its own group (the run id) and is never cancelled: a call from
+# the deploy workflow (a push to main) must always finish.
+concurrency:
+  group: tests-${{ github.run_id }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Offline eval suite
     runs-on: ubuntu-latest
+    # Measured 1.5-3 minutes (2026-11). Past 15 something is hung.
+    timeout-minutes: 15
     steps:
       # fetch-depth: 0 is REQUIRED, not a nicety. Some evals compare against
       # `origin/main` — and actions/checkout does a shallow, single-branch fetch

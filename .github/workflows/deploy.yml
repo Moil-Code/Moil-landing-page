@@ -41,6 +41,8 @@ jobs:
     name: Deploy over SSH (stagebeta)
     needs: test
     runs-on: ubuntu-latest
+    # The deploy itself takes under a minute; past 15 something is hung.
+    timeout-minutes: 15
     # Staging environment — never `production`. That name is what the
     # production landing OIDC subject uses; this job must not assume it.
     environment: staging
