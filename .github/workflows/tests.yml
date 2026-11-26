@@ -46,11 +46,10 @@ jobs:
           node-version: 22
           cache: yarn
 
-      # `yarn install --frozen-lockfile` — NOT `npm ci`. The committed
-      # package-lock.json is out of sync with package.json (missing
-      # caniuse-lite) and react 19 conflicts with lucide-react's declared peer
-      # range, so npm fails twice over. yarn.lock is in sync, and vercel.json
-      # already declares yarn as this project's install command.
+      # `yarn install --frozen-lockfile` — NOT `npm ci`. yarn.lock is the only
+      # lockfile (package-lock.json was removed 2026-11-26) and react 19
+      # conflicts with lucide-react's declared peer range. vercel.json also
+      # declares yarn as this project's install command.
       # --frozen-lockfile REFUSES rather than quietly resolving a different
       # tree, which is what makes CI test what production will build.
       - name: Install

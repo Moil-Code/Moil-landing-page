@@ -424,7 +424,7 @@ assets is server config, not `next.config.js`. See
 
 Dependencies install with **yarn** (`yarn install --frozen-lockfile`): the deploy
 (`.github/deploy.sh`), CI (`.github/workflows/tests.yml`) and Vercel (`vercel.json`
-`installCommand`) all use it, and `yarn.lock` is the ONLY lockfile. The old
+`installCommand`, plain `yarn install`) all use yarn, and `yarn.lock` is the ONLY lockfile. The old
 `package-lock.json` described a different dependency tree (MUI, rsuite, emotion)
 and was removed 2026-11-26; `.npmrc` sets `package-lock=false` so npm cannot
 recreate it. Locally `npm install --legacy-peer-deps` still works for the

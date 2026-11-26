@@ -24,11 +24,10 @@
 #   2. Every NEXT_PUBLIC_* variable is INLINED INTO THE BUNDLE AT BUILD TIME.
 #      Writing .env and reloading PM2 does not change them — only a rebuild does.
 #      So .env is written BEFORE the build here, not just before the reload.
-#   3. Dependencies install with YARN. `npm ci` cannot work in this repo: the
-#      committed package-lock.json is out of sync with package.json (it is
-#      missing caniuse-lite), and react 19 conflicts with lucide-react's declared
-#      peer range, so npm additionally needs --legacy-peer-deps. yarn.lock IS in
-#      sync and vercel.json already declares yarn as the install command.
+#   3. Dependencies install with YARN. yarn.lock is the only lockfile (the
+#      out-of-sync package-lock.json was removed 2026-11-26), and react 19
+#      conflicts with lucide-react's declared peer range, so npm would need
+#      --legacy-peer-deps. vercel.json also declares yarn as the install command.
 #
 # Environment (only APP_PATH is required):
 #   APP_PATH              absolute path of the checkout on the server
@@ -183,9 +182,8 @@ if [ -n "${DEPLOY_SHA:-}" ] && [ "$DEPLOY_SHA" != "$NEW_SHA" ]; then
 fi
 
 # ── Dependencies ────────────────────────────────────────────────────────────
-# `yarn install --frozen-lockfile` — NOT `npm ci`. See the header: the committed
-# package-lock.json is out of sync with package.json, and react 19 conflicts
-# with lucide-react's peer range, so npm fails twice over. --frozen-lockfile is
+# `yarn install --frozen-lockfile` — NOT `npm ci`. See the header: yarn.lock is
+# the only lockfile, and react 19 conflicts with lucide-react's peer range. --frozen-lockfile is
 # the point: it REFUSES rather than silently resolving a different tree when
 # yarn.lock does not match package.json, which is what makes a deploy reproduce
 # the build that was tested.
