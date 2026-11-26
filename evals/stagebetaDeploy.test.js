@@ -66,17 +66,21 @@ describe('stagebeta-only deploy', () => {
 		assert.match(docs, /SERVER_SSH_KEY is present on this repo/);
 	});
 
-	it('runs the suite only on main, once, through deploy', () => {
-		// Owner decision 2026-11-23: CI runs only on pushes to the default
-		// branch. deploy.yml runs on push to main and calls tests.yml, so
-		// tests.yml carries no push or pull_request trigger of its own (that
-		// would run the suite twice on the same commit, or on branches).
+	it('runs the suite on pull requests and, through deploy, on main (once each)', () => {
+		// Owner decision 2026-11-26 (reverses 2026-11-23): PRs run the suite.
+		// Pushes to main run it through deploy.yml's workflow_call, so
+		// tests.yml carries NO push trigger (it would run twice on one commit),
+		// and deploy.yml carries NO pull_request trigger (a PR must never deploy).
 		const on = tests.match(/\non:\n((?:[ \t]+[^\n]*\n|\s*\n)+)/);
 		assert.ok(on, 'expected an on: block in tests.yml');
 		assert.match(on[1], /workflow_call:/);
-		assert.doesNotMatch(on[1], /pull_request/);
+		assert.match(on[1], /pull_request:/);
 		assert.doesNotMatch(on[1], /push:/);
 		assert.match(deploy, /uses:\s*\.\/\.github\/workflows\/tests\.yml/);
+		const dOn = deploy.match(/\non:\n((?:[ \t]+[^\n]*\n|\s*\n)+)/);
+		assert.ok(dOn, 'expected an on: block in deploy.yml');
+		assert.doesNotMatch(dOn[1], /pull_request/);
+		assert.match(deploy, /needs:\s*test/);
 	});
 
 	it('refuses www and bakes stagebeta origins into the Next build', () => {

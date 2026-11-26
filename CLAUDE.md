@@ -136,8 +136,11 @@ The rules, in order of importance:
 `npm run audit:seo` (`scripts/seo-audit.mjs`) boots the build and reads the HTML
 with **no JavaScript executed** — the way Googlebot, the Semrush crawler, and
 every social and AI crawler read it. CI runs it after the build on every push to `main`
-(deploy's gate; owner decision 2026-11-23: branches and PRs get no CI run, so
-run `npm test` and the audit yourself before pushing a branch).
+(deploy's gate) and on every pull request (owner decision 2026-11-26, which
+reversed the 2026-11-23 "main only" rule; `tests.yml` has a `pull_request`
+trigger, `deploy.yml` never does, so a PR can never deploy). A non-blocking
+lint step also runs there: `npm run lint` currently crashes on a circular
+ESLint config, so it reports but does not gate.
 
 It exists because the Aug 2026 Semrush Site Audit found 131 errors that nothing
 in this repo could see. Every one was in generated output that compiled cleanly
@@ -400,12 +403,18 @@ Red-verified both directions, including the real CI failure restored verbatim.
 
 ### Deployment
 
-**Production is PM2 + nginx on an AWS instance, not Vercel.** `.github/workflows/deploy.yml`
-runs `.github/deploy.sh` over AWS SSM on every push to `main`; `ecosystem.config.js`
-is what actually decides how the app runs (`next start` under PM2, fork mode,
-port from `PORT`). Vercel is still connected and builds previews on PRs, which is
-why `vercel.json` exists and why a green Vercel check does **not** mean production
-updated — the `Deploy to server` workflow is the one that does that.
+**This repo deploys to the STAGEBETA host (PM2 + nginx on an AWS instance), not Vercel
+and not production.** `.github/workflows/deploy.yml` ("Deploy to stagebeta") runs on
+every push to `main` (and `workflow_dispatch`): it first calls `tests.yml` as its gate
+(`needs: test`), then a preflight refuses to run if the stagebeta SSH secrets are
+missing or `SERVER_HOST` looks like production, then pipes `.github/deploy.sh` over
+SSH (`SERVER_SSH_KEY`, `environment: staging`; there is no SSM transport). The script
+pulls, installs with yarn when the lockfile moved, builds with stagebeta origins,
+reloads PM2 and health-checks, rebuilding the previous commit on failure.
+`ecosystem.config.js` is what actually decides how the app runs (`next start` under
+PM2, fork mode, port from `PORT`). Vercel is still connected and builds previews on
+PRs, which is why `vercel.json` exists and why a green Vercel check does **not** mean
+the stagebeta host updated. Full setup: `DEPLOYMENT.md`.
 
 This distinction matters for performance work: nginx on that host serves
 `/_next/static/**`, so anything about compression, HTTP/2 or caching of static
@@ -413,11 +422,13 @@ assets is server config, not `next.config.js`. See
 `docs/performance-server-config.md` and the ready-to-apply
 `docs/nginx/moilapp-performance.conf`.
 
-Dependencies install with **yarn** (`yarn install --frozen-lockfile`), not `npm ci`
-— the committed `package-lock.json` is out of sync with `package.json` and React 19
-conflicts with `lucide-react`'s declared peer range, so npm fails twice over.
-Locally, `npm install --legacy-peer-deps` works; do not commit the lockfile churn
-it produces.
+Dependencies install with **yarn** (`yarn install --frozen-lockfile`): the deploy
+(`.github/deploy.sh`), CI (`.github/workflows/tests.yml`) and Vercel (`vercel.json`
+`installCommand`, plain `yarn install`) all use yarn, and `yarn.lock` is the ONLY lockfile. The old
+`package-lock.json` described a different dependency tree (MUI, rsuite, emotion)
+and was removed 2026-11-26; `.npmrc` sets `package-lock=false` so npm cannot
+recreate it. Locally `npm install --legacy-peer-deps` still works for the
+scripts, but prefer `yarn install --frozen-lockfile`.
 
 TypeScript and ESLint build errors can be bypassed via `NEXT_PUBLIC_IGNORE_BUILD_ERROR=true`
 (see `next.config.js`) — though note Next 16 no longer reads the `eslint` key there
