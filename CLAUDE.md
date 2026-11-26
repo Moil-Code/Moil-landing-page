@@ -413,11 +413,13 @@ assets is server config, not `next.config.js`. See
 `docs/performance-server-config.md` and the ready-to-apply
 `docs/nginx/moilapp-performance.conf`.
 
-Dependencies install with **yarn** (`yarn install --frozen-lockfile`), not `npm ci`
-— the committed `package-lock.json` is out of sync with `package.json` and React 19
-conflicts with `lucide-react`'s declared peer range, so npm fails twice over.
-Locally, `npm install --legacy-peer-deps` works; do not commit the lockfile churn
-it produces.
+Dependencies install with **yarn** (`yarn install --frozen-lockfile`): the deploy
+(`.github/deploy.sh`), CI (`.github/workflows/tests.yml`) and Vercel (`vercel.json`
+`installCommand`) all use it, and `yarn.lock` is the ONLY lockfile. The old
+`package-lock.json` described a different dependency tree (MUI, rsuite, emotion)
+and was removed 2026-11-26; `.npmrc` sets `package-lock=false` so npm cannot
+recreate it. Locally `npm install --legacy-peer-deps` still works for the
+scripts, but prefer `yarn install --frozen-lockfile`.
 
 TypeScript and ESLint build errors can be bypassed via `NEXT_PUBLIC_IGNORE_BUILD_ERROR=true`
 (see `next.config.js`) — though note Next 16 no longer reads the `eslint` key there
