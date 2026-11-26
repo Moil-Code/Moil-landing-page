@@ -74,6 +74,7 @@ jobs:
       # cannot gate yet. Make it blocking once `yarn lint` exits 0 locally.
       - name: Lint (non-blocking)
         continue-on-error: true
+        timeout-minutes: 5
         run: yarn lint
 
       # The build is the deploy's riskiest step and it is not covered by the

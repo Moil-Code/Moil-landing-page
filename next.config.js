@@ -171,8 +171,9 @@ const nextConfig = {
               "frame-src 'self' https://www.facebook.com https://www.googletagmanager.com",
               "form-action 'self' https://*.moilapp.com",
               // Optional: where violations are reported (no collector is
-              // assumed; unset adds nothing). Still Report-Only.
-              ...(process.env.CSP_REPORT_URI && /^https:\/\//.test(process.env.CSP_REPORT_URI)
+              // assumed; unset adds nothing). Still Report-Only. A value with
+              // whitespace or ';' is ignored so it cannot add directives.
+              ...(process.env.CSP_REPORT_URI && /^https:\/\/[^\s;,'"]+$/.test(process.env.CSP_REPORT_URI)
                 ? [`report-uri ${process.env.CSP_REPORT_URI}`]
                 : []),
             ].join('; '),
