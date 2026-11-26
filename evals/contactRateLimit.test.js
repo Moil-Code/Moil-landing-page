@@ -23,6 +23,22 @@ test('X-Real-IP (set by our nginx) wins; hops pick from the right', () => {
 	assert.strictEqual(trustedHops({ LANDING_TRUSTED_PROXY_HOPS: '99' }), 1);
 });
 
+test('X-Real-IP must be an IP literal, and can be switched off', () => {
+	assert.strictEqual(clientIp(headers({ 'x-real-ip': 'not-an-ip', 'x-forwarded-for': '1.1.1.1, 203.0.113.9' }), {}), '203.0.113.9');
+	assert.strictEqual(clientIp(headers({ 'x-real-ip': '198.51.100.7' }), { LANDING_TRUST_REAL_IP: 'false' }), 'unknown');
+	assert.strictEqual(
+		clientIp(headers({ 'x-real-ip': '198.51.100.7', 'x-forwarded-for': '6.6.6.6, 203.0.113.9' }), { LANDING_TRUST_REAL_IP: 'false' }),
+		'203.0.113.9',
+	);
+	assert.strictEqual(clientIp(headers({ 'x-real-ip': '2001:db8::1' }), {}), '2001:db8::1');
+});
+
+test('the body cap is also enforced on the bytes read', () => {
+	const src = fs.readFileSync(path.join(__dirname, '../app/api/partner-inquiry/route.ts'), 'utf8');
+	assert.match(src, /request\.text\(\)/);
+	assert.match(src, /Buffer\.byteLength\(raw, 'utf8'\) > MAX_BODY_BYTES/);
+});
+
 test('4 per window per visitor, then refused, then free again after the window', () => {
 	const l = createLimiter({ windowMs: 1000, max: 4 });
 	for (let i = 0; i < 4; i++) assert.strictEqual(l.isRateLimited('v', 0), false);

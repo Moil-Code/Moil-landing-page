@@ -82,9 +82,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Too many messages were sent. Please wait a few minutes and try again.' }, { status: 429 });
   }
 
+  // Content-Length can be absent or wrong (chunked bodies), so the cap is
+  // also enforced on the text actually read.
   let body: unknown;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (Buffer.byteLength(raw, 'utf8') > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: 'The message is too long.' }, { status: 413 });
+    }
+    body = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: 'Invalid request format.' }, { status: 400 });
   }
