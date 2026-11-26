@@ -9,9 +9,12 @@ page to **stagebeta**, not to www.moilapp.com / moilapp.com.
   onto this repo (`environment: production`, `deploy-landing-production`,
   `SSM_INSTANCE_ID`) is gone.
 
-Push or merge to `main` does **not** deploy. Tests run only on pushes to `main` (owner decision 2026-11-23), as deploy's gate; branches and PRs get no CI run.
-A human (CoS) merges; a human then **Actions → Deploy to stagebeta → Run
-workflow** once the SSH secrets exist.
+A push or merge to `main` **deploys** (see "SERVER_SSH_KEY is present on this repo,
+and main auto-deploys" below): the push runs the test suite as the gate, then
+deploys over SSH. `workflow_dispatch` (**Actions -> Deploy to stagebeta -> Run
+workflow**) remains for re-runs and rollbacks. Pull requests run the tests only
+(owner decision 2026-11-26, reversing the 2026-11-23 "main only" rule) and never
+deploy.
 
 The runner pipes `.github/deploy.sh` over SSH — the same transport
 Business-plan-Staging / Users-API already use to reach the stagebeta host
@@ -22,7 +25,7 @@ A failed health check rolls back (rebuilds the previous commit).
 | File | Role |
 |---|---|
 | `.github/workflows/deploy.yml` | push to `main` + `workflow_dispatch`, SSH, `environment: staging` |
-| `.github/workflows/tests.yml` | The gate (`workflow_call`ed by deploy on every push to `main`; `workflow_dispatch` by hand; no PR or branch runs since 2026-11-23) |
+| `.github/workflows/tests.yml` | The gate (`workflow_call`ed by deploy on every push to `main`; `pull_request` runs it on PRs since 2026-11-26; `workflow_dispatch` by hand) |
 | `.github/deploy.sh` | Everything that happens **on the server** |
 | `ecosystem.config.js` | The PM2 process definition |
 | `scripts/indexnow.mjs` | Runs after a healthy reload when `INDEXNOW_SUBMIT=1` is set on the host: submits the served sitemap's URLs to IndexNow (Bing, Yandex, Naver, Seznam). Off by default because stagebeta's sitemap lists production URLs. `npm run indexnow -- --dry-run` prints the payload. The key file `public/<key>.txt` must be served at `https://www.moilapp.com/<key>.txt`. |

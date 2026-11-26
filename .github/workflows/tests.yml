@@ -3,14 +3,16 @@ name: Tests
 # Callable by the deploy workflow (`uses: ./.github/workflows/tests.yml`). The
 # deploy `needs:` this, so a red suite means nothing reaches the server.
 #
-# Owner decision 2026-11-23: CI runs ONLY on pushes to the default branch
-# (main); branches and pull requests get no run. There is deliberately NO
-# `push: [main]` trigger here: deploy.yml already runs on every push to main
-# and calls this workflow as its gate, so a push trigger would run the same
-# suite twice on the same commit. workflow_dispatch runs it by hand on any
-# branch. Rollback: restore `pull_request:`.
+# Owner decision 2026-11-26 (reverses 2026-11-23): CI runs on pull requests as
+# well as on pushes to main. Pushes to main reach this file through deploy.yml
+# (`uses: ./.github/workflows/tests.yml`, deploy `needs:` it), so there is
+# deliberately NO `push:` trigger here: it would run the suite twice on the same
+# commit. `pull_request` runs the same suite on the PR head; it needs no secrets
+# and never deploys (deploy.yml has no pull_request trigger). workflow_dispatch
+# runs it by hand on any branch.
 on:
   workflow_call:
+  pull_request:
   workflow_dispatch:
 
 # Every run gets its own group (the run id) and is never cancelled: a call from
@@ -64,6 +66,14 @@ jobs:
       # names at the log tail.
       - name: Test
         run: yarn test
+
+      # REPORTING ONLY (continue-on-error): `eslint` currently crashes on this
+      # repo's config ("Converting circular structure to JSON ... property
+      # 'react' closes the circle", ESLint 9.34 + eslint-config-next), so it
+      # cannot gate yet. Make it blocking once `yarn lint` exits 0 locally.
+      - name: Lint (non-blocking)
+        continue-on-error: true
+        run: yarn lint
 
       # The build is the deploy's riskiest step and it is not covered by the
       # evals, so it runs here too: a commit that cannot compile should fail on
