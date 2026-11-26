@@ -15,11 +15,12 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Every run gets its own group (the run id) and is never cancelled: a call from
-# the deploy workflow (a push to main) must always finish.
+# A superseded pull-request run is cancelled; every other run (a push to main,
+# a call from the deploy workflow, a manual dispatch) has its own group (the run
+# id) and always finishes.
 concurrency:
-  group: tests-${{ github.run_id }}
-  cancel-in-progress: false
+  group: tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
