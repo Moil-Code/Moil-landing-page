@@ -12,11 +12,12 @@
  * something to leave to a request that can fail. A pin that is checked beats a
  * fetch that is not.
  *
- * Pinned from: Business-plan-Staging/utils/planLimits.js (2026-09-17)
+ * Pinned from: Business-plan-Staging/utils/planLimits.js (2026-11-26; owner decision D1 of 2026-11-20 on the backend)
  *   professional  postsPerWeek 3 · generatedPhotosPerWeek 3 · brollReelsPerWeek 0
  *                 generativeVideosPerMonth 0 · autoPromote false · platforms IG+FB
- *   marketing_pro postsPerWeek 7 · generatedPhotosPerWeek 7 · brollReelsPerWeek 3
- *                 generativeVideosPerMonth 12 · autoPromote true
+ *   marketing_pro postsPerWeek 7 · generatedPhotosPerWeek null (UNLIMITED: no weekly
+ *                 count; the monthly media spend ledger still bounds cost) ·
+ *                 brollReelsPerWeek 3 · generativeVideosPerMonth 15 · autoPromote true
  *                 platforms IG+FB+LinkedIn
  *
  * TWO DIFFERENT QUESTIONS LIVE HERE AND THE COPY MUST NOT BLEND THEM.
@@ -36,7 +37,8 @@ export type TierId = 'professional' | 'marketPro';
 export type TierLimits = {
   /** Posts a week the studio (Professional) or Autopilot (Market Pro) produces. */
   postsPerWeek: number;
-  generatedPhotosPerWeek: number;
+  /** `null` = no weekly count (the backend's UNLIMITED). Never print it as a number. */
+  generatedPhotosPerWeek: number | null;
   brollReelsPerWeek: number;
   generativeVideosPerMonth: number;
   /** Autopilot publishes with no human in the loop. */
@@ -63,9 +65,9 @@ export const TIER_LIMITS: Readonly<Record<TierId, TierLimits>> = {
   },
   marketPro: {
     postsPerWeek: 7,
-    generatedPhotosPerWeek: 7,
+    generatedPhotosPerWeek: null,
     brollReelsPerWeek: 3,
-    generativeVideosPerMonth: 12,
+    generativeVideosPerMonth: 15,
     autoPromote: true,
     carousels: true,
     platforms: ['instagram', 'facebook', 'linkedin'],

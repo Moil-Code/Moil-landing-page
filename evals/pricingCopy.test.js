@@ -84,9 +84,11 @@ function tierFromSource(id) {
 	assert.ok(start > -1, `tierLimits.ts has no ${id} block`);
 	const block = tierSrc.slice(start, tierSrc.indexOf('\n  }', start));
 	const num = (k) => {
-		const mm = block.match(new RegExp(`${k}: (\\d+)`));
+		// `null` is the backend's UNLIMITED (generatedPhotosPerWeek on Market Pro)
+		// and must stay distinguishable from 0, so it is read as null, never 0.
+		const mm = block.match(new RegExp(`${k}: (\\d+|null)`));
 		assert.ok(mm, `tierLimits.${id}.${k} missing`);
-		return Number(mm[1]);
+		return mm[1] === 'null' ? null : Number(mm[1]);
 	};
 	const bool = (k) => {
 		const mm = block.match(new RegExp(`${k}: (true|false)`));
