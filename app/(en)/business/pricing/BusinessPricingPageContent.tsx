@@ -31,16 +31,16 @@ export function BusinessPricingPageContent() {
   };
 
   const navItems: NavItem[] = [
-    { label: t.business.nav.features, href: '/business#capabilities' },
-    { label: t.business.nav.howItWorks, href: '/business#journey' },
+    { label: t.business.nav.features, href: '/business#crm' },
+    { label: t.business.nav.howItWorks, href: '/business#runs-for-you' },
     { label: t.business.nav.pricing, href: '#pricing' },
     { label: t.common.blog, href: 'https://blog.moilapp.com', external: true },
   ];
 
   const mobileItems: NavItem[] = [
-    { label: t.common.whatIsMoil, href: '/business#identity' },
-    { label: t.business.nav.features, href: '/business#capabilities' },
-    { label: t.business.nav.howItWorks, href: '/business#journey' },
+    { label: t.common.whatIsMoil, href: '/business#what-is-moil' },
+    { label: t.business.nav.features, href: '/business#crm' },
+    { label: t.business.nav.howItWorks, href: '/business#runs-for-you' },
     { label: t.business.nav.pricing, href: '#pricing' },
     { label: t.common.blog, href: 'https://blog.moilapp.com', external: true },
   ];

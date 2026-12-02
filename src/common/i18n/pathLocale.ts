@@ -20,9 +20,14 @@ export function isSpanishPath(pathname: string): boolean {
   return path === '/es' || path.startsWith('/es/');
 }
 
+/**
+ * English doors that have a Spanish twin at its own URL: a stored tlang=es must
+ * neither flip them to Spanish nor stamp `?lg=es` on them. /products/* (the
+ * product pages, 2026-12-02) render their body copy on the server in English.
+ */
 export function isEnglishBusinessPath(pathname: string): boolean {
   const path = normalizePathname(pathname);
-  return path === '/business' || path.startsWith('/business/');
+  return path === '/business' || path.startsWith('/business/') || path.startsWith('/products/');
 }
 
 /** Document language for `<html lang>` and `Content-Language`. Path only. */

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing Positioning Handoff</title>
+<style>
+  :root{--bg:#fff;--fg:#1a1a2e;--mut:#5b5b72;--line:#e3e3ee;--card:#f6f6fb;--ok:#0a7a3d;--warn:#b45309;--pri:#5843bd}
+  @media (prefers-color-scheme:dark){:root{--bg:#14141f;--fg:#ececf5;--mut:#a5a5bd;--line:#2c2c40;--card:#1d1d2e;--ok:#4cc38a;--warn:#f0a04b;--pri:#a594f5}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.25rem;margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.3em}
+  h3{font-size:1.05rem;margin-top:1.4em}
+  .meta{color:var(--mut);font-size:.9rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card)}
+  code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:.85rem}
+  pre code{background:none;padding:0}
+  .ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}
+  li{margin:.25em 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Landing page positioning: handoff document</h1>
+<p class="meta">Written 2026-11-30 · Repo: <code>Moil-Code/moil-landing-page-staging</code> · Branch: <code>claude/exciting-shannon-p76zbe</code> · Written so a new Claude account can continue the work with no other context.</p>
+
+<h2>1. Short answer</h2>
+<div class="card">
+<p><span class="ok">Committed and pushed: yes.</span> Everything built in that chat is on the remote branch (tip <code>5534145</code>, working tree clean). No pull request was opened and nothing was merged to <code>main</code>.</p>
+<p><span class="warn">One open item:</span> <code>main</code> has moved since the branch was cut (now <code>2b5cdf6</code>), and merging the branch into it conflicts in 3 files. Details and the fix are in section 5.</p>
+<p><strong>It was not only text changes.</strong> It changed copy in English and Spanish, but also added three new page sections (a React component and CSS), corrected backend-limit constants, corrected claims on the compare pages and AI-facing files, and added a new automated test gate.</p>
+</div>
+
+<h2>2. The general idea</h2>
+<p>Goal given by the owner: update the landing page so Moil <em>owns the space</em> of being the one tool that brings a small business's work into one place and runs it for them, backed by the fact that Moil knows its market and built the tool for it. Research first, challenge assumptions, then build.</p>
+<h3>What the research found</h3>
+<ul>
+  <li>"AI co-founder", "all-in-one" and "AI does it for you" are now crowded claims (Gusto Cofounder, CoFounder.AI, ZenBusiness Velo, GoDaddy Airo, Intuit, HubSpot all use similar words). Using them alone does not differentiate.</li>
+  <li>Spaces that looked unclaimed (from search summaries, not vendor pages): one shared memory across marketing, CRM, money and hiring; a hard promise that nothing reaches a customer without the owner's tap; English and Spanish built in; a flat price (competitors increasingly meter by credit or per result).</li>
+  <li>Trust data supports leading with control, not "autopilot": surveys show most owners want oversight of AI on customer-facing and money tasks.</li>
+</ul>
+<h3>The positioning that was built</h3>
+<p><strong>"One place. It runs for you. You approve."</strong> Delivered as three new sections plus truthful supporting copy.</p>
+<h3>Assumptions that were challenged and changed</h3>
+<ul>
+  <li>The page claimed things the product does not do (TikTok/YouTube publishing, a 4.8-star rating, "500+" customers, some plan limits). All removed or corrected to match the backend. Testimonials are never authored (FTC rule, and the repo's CLAUDE.md).</li>
+  <li>Statistics only from verified primary sources (Census, Fed small business surveys etc.). Weak or vendor-run stats were deliberately not used.</li>
+  <li>The title, H1 and AEO answer are locked by investor/positioning evals and were <strong>not</strong> touched.</li>
+</ul>
+
+<h2>3. What changed (all committed and pushed)</h2>
+<table>
+<tr><th>Area</th><th>Files</th><th>What</th></tr>
+<tr><td>New sections</td><td><code>app/(en)/business/components/PositioningSections.tsx</code>, <code>BusinessPageContent.tsx</code>, <code>business.css</code></td><td>Three sections: <code>#one-place</code> (jobs Moil takes off your plate), <code>#runs-for-you</code> (work gets done, you approve), <code>#built-for</code> (built for owners like you, includes the bilingual angle). Shared by English and Spanish pages.</td></tr>
+<tr><td>Copy (EN + ES)</td><td><code>src/common/translations/en.ts</code>, <code>es.ts</code></td><td>New <code>hats</code>, <code>runs</code>, <code>builtFor</code> blocks; hero subheadline, trust chips, FAQ (+4 questions), pricing bullets, annual price shown as $720 with "Save 20%"; unsupported claims removed.</td></tr>
+<tr><td>Pricing and limits</td><td><code>src/common/seo/tierLimits.ts</code>, <code>pricingCopy.ts</code>, <code>evals/fixtures/be-planLimits.js</code>, <code>evals/pricingCopy.test.js</code></td><td>Market Pro: photos unlimited per week (<code>null</code>), 15 generative videos per month; TikTok/YouTube listed as gated, not publishable; publishing wording says posts are staged for approval unless Autopilot is set to auto.</td></tr>
+<tr><td>SEO / AI-facing</td><td><code>app/(en)/business/layout.tsx</code>, <code>public/llms.txt</code>, <code>app/(en)/ai-info/page.tsx</code></td><td>Description and feature list corrected to supported claims.</td></tr>
+<tr><td>Compare pages</td><td><code>app/(en)/compare/moil-vs-buffer|hootsuite|later</code>, <code>best-ai-content-calendar-tools</code>, <code>app/es/compare/moil-vs-buffer</code></td><td>Publishing claims corrected.</td></tr>
+<tr><td>New test gate</td><td><code>evals/positioningSpace.test.js</code></td><td>Fails the build if: an ask on the page is not in the verified registry; EN/ES differ; the "never does" list differs from the backend's human-only list; a statistic cites a non-approved source; a gated network is claimed publishable; superlatives or autopilot claims appear; stray characters appear in Spanish.</td></tr>
+<tr><td>Research</td><td><code>research/positioning-plan-2026-11-24.html</code>, <code>research/strategy.md</code></td><td>Full plan, evidence, challenged assumptions and 12 QA cases with Passed / Failed / Partially Fixed / Needs Improvement buttons. Old strategy marked superseded.</td></tr>
+</table>
+<h3>Verification that was run</h3>
+<ul>
+  <li>TypeScript check: clean. Offline evals: 1,228 passing, 0 failing. Production build: OK. <code>npm run audit:seo</code>: passed.</li>
+  <li>Lint could not run: ESLint fails with a circular-structure error that also happens on the untouched baseline.</li>
+  <li>Report page checked at desktop and mobile widths: no horizontal overflow, no script errors.</li>
+</ul>
+<h3>Commits on the branch</h3>
+<table>
+<tr><th>SHA</th><th>Message</th></tr>
+<tr><td><code>0aa4441</code></td><td>Landing: own the "one place, run for you, you approve" space and fix claims the product does not support (lacks the attribution trailers; amend plus force-push was denied, so it was left)</td></tr>
+<tr><td><code>5534145</code></td><td>Research: landing positioning plan, evidence and QA cases; mark old strategy superseded</td></tr>
+</table>
+
+<h2>4. Decisions that belong to the owner (not changed)</h2>
+<ul>
+  <li><strong>Locked copy:</strong> title, H1 and AEO answer are protected by evals. Changing them means deliberately updating those evals.</li>
+  <li><strong>Annual price:</strong> the page shows $720 / "Save 20%". Confirm against $700 before launch.</li>
+  <li><strong>Documents on the $25 plan:</strong> some Professional-tier prose may still imply documents; the backend gives non-bill documents to Market Pro only.</li>
+  <li><strong>CRM, Money, booking:</strong> confirm these exist in production before the page promotes them.</li>
+  <li><strong>Production vs staging backend:</strong> the page matches the <em>staging</em> backend. Production historically reported TikTok/YouTube as publishable. Promote the page only together with the staging backend.</li>
+  <li><strong>Spanish:</strong> no native-speaker review has happened yet.</li>
+  <li><strong>Competitor facts:</strong> mostly from search summaries; read each vendor's own page before using a competitor claim publicly.</li>
+  <li><strong>Hiring weight:</strong> how much the page should lean on hiring versus the rest is undecided.</li>
+</ul>
+
+<h2>5. Further actions, in order</h2>
+<ol>
+  <li><strong>Reconcile with <code>main</code> (required before any PR).</strong> <code>main</code> independently landed the same Market Pro limit fix (commit <code>b510982</code>) plus CI and security changes and removed <code>package-lock.json</code>. Merging conflicts in:
+    <ul>
+      <li><code>src/common/seo/tierLimits.ts</code></li>
+      <li><code>evals/fixtures/be-planLimits.js</code></li>
+      <li><code>evals/pricingCopy.test.js</code></li>
+    </ul>
+    The intent is identical (photos <code>null</code>, 15 videos/month). Take <code>main</code>'s version of the limits, then keep this branch's additions: the <code>GATED_NETWORKS</code> constant, the <code>marketProExtraPublishNetworks()</code> filter, and the <code>null</code>-accepting number parser in the pricing test.
+<pre><code>git fetch origin
+git checkout claude/exciting-shannon-p76zbe
+git merge origin/main      # resolve the 3 files as described
+npm install --legacy-peer-deps   # then do NOT commit lockfile changes
+node scripts/run-evals.mjs && npx tsc --noEmit</code></pre>
+  </li>
+  <li>Re-run the full gate after the merge: evals (including <code>evals/positioningSpace.test.js</code>), type check, <code>npm run build</code>, then <code>npm run start</code> and <code>npm run audit:seo</code>. CI runs only on pushes to <code>main</code>, so run these locally.</li>
+  <li>Walk the 12 QA cases in <code>research/positioning-plan-2026-11-24.html</code> track by track, marking each Passed, Failed, Partially Fixed or Needs Improvement, and share screenshots at the checkpoints (hero, the three new sections, pricing, FAQ, the Spanish page).</li>
+  <li>Resolve the owner decisions in section 4 (price, locked copy, production availability).</li>
+  <li>Get a native Spanish review of the new <code>hats</code>, <code>runs</code> and <code>builtFor</code> copy.</li>
+  <li>Open the pull request only when the owner asks. Promote to production only together with the staging backend.</li>
+  <li>Optional cleanup: fix the pre-existing ESLint circular-structure error so lint can gate again.</li>
+</ol>
+
+<h2>6. Rules to keep (from the repo's CLAUDE.md)</h2>
+<ul>
+  <li>Never write, reword or "align" customer testimonials. Publish no star ratings or customer counts without a public, linkable source.</li>
+  <li>Prices and offers live only in <code>src/common/seo/offers.ts</code> and the pricing helpers; plan limits are pinned to the backend (<code>tierLimits.ts</code> plus <code>evals/fixtures/be-planLimits.js</code>) and must change together.</li>
+  <li>Spanish is typed from English (<code>es.ts</code> must mirror <code>en.ts</code>). Orange fills carry white text.</li>
+  <li>Install with yarn or <code>npm install --legacy-peer-deps</code>; do not commit lockfile churn.</li>
+  <li>Do not run prettier over <code>evals/</code>.</li>
+  <li>The marketing site holds no AI model credentials; anything AI-shaped goes through the Moil backend.</li>
+</ul>
+
+<h2>7. Related material</h2>
+<ul>
+  <li><code>research/positioning-plan-2026-11-24.html</code>: the full plan and QA cases.</li>
+  <li>Capability reports (customer-safe and internal master with 83 test cases) are in the umbrella repo <code>Moil-Code/Moil-Staging</code>, folder <code>docs/capabilities-report-2026-11-24/</code>, same branch name.</li>
+  <li>Raw competitor and market research notes were scratch files and are not committed; the plan HTML carries their conclusions.</li>
+</ul>
+</main>
+</body>
+</html>

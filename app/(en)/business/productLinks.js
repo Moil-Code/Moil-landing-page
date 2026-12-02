@@ -40,9 +40,65 @@
  * product link should survive the page being rearranged.
  */
 const PRODUCT_ANCHORS = {
+	crm: 'crm',
+	money: 'money',
 	businessPlan: 'product-business-plan',
 	moil360: 'product-moil360',
 };
+
+/**
+ * The product pages (2026-12-02). Each tool Moil sells has its own page, in
+ * English and Spanish, and the top bar, the mobile menu, both footers and the
+ * sitemap all read this list, so a page cannot be linked from one place and
+ * missing from another.
+ *
+ * They live at /products/*, NOT under /business: app/(en)/business/layout.tsx
+ * emits /business's own FAQPage, Article, HowTo and WebPage schema for every
+ * route beneath it, so a tool page there would advertise content it does not
+ * show. The Spanish twins are drafts (noindex) until a native speaker reviews
+ * them: src/common/es/esTwinPages.ts.
+ */
+const TOOL_PAGES = [
+	{
+		id: 'crm',
+		en: '/products/crm',
+		es: '/es/productos/crm',
+		label: { en: 'CRM', es: 'CRM' },
+		blurb: { en: 'Customers, deals, follow-ups and bookings', es: 'Clientes, oportunidades, seguimientos y citas' },
+	},
+	{
+		id: 'money',
+		en: '/products/money',
+		es: '/es/productos/dinero',
+		label: { en: 'Money', es: 'Dinero' },
+		blurb: { en: 'Quotes, invoices, bills and who owes you', es: 'Cotizaciones, facturas, gastos y qui\u00e9n te debe' },
+	},
+	{
+		id: 'businessPlan',
+		en: '/products/business-plan',
+		es: '/es/productos/plan-de-negocio',
+		label: { en: 'Business plan', es: 'Plan de negocio' },
+		blurb: { en: 'Market research and a plan for your lender', es: 'Investigaci\u00f3n de mercado y un plan para tu banco' },
+	},
+	{
+		id: 'moil360',
+		en: '/products/moil-360',
+		es: '/es/productos/moil-360',
+		label: { en: 'Moil 360', es: 'Moil 360' },
+		blurb: { en: 'A week of posts in your voice', es: 'Una semana de publicaciones con tu voz' },
+	},
+];
+
+/**
+ * @param {string} id
+ * @param {'en' | 'es'} [lang]
+ * @returns {string}
+ */
+function toolHref(id, lang = 'en') {
+	const found = TOOL_PAGES.find((p) => p.id === id);
+	if (!found) return lang === 'es' ? '/es/business' : '/business';
+	return lang === 'es' ? found.es : found.en;
+}
 
 /**
  * The product menu, in the order it is shown.
@@ -50,19 +106,11 @@ const PRODUCT_ANCHORS = {
  * `label` is the visible text; the nav dropdown carries its own copy and
  * imagery and reads only `id` and `href`, so the two cannot disagree
  * about WHERE a product is while still differing about how it is
- * described.
+ * described. The four tools go to their own pages now; the /business
+ * sections keep their ids (PRODUCT_ANCHORS) and link onward to them.
  */
 const PRODUCT_LINKS = [
-	{
-		id: 'businessPlan',
-		label: 'Business Plan',
-		href: `/business#${PRODUCT_ANCHORS.businessPlan}`,
-	},
-	{
-		id: 'moil360',
-		label: 'Moil360',
-		href: `/business#${PRODUCT_ANCHORS.moil360}`,
-	},
+	...TOOL_PAGES.map((p) => ({ id: p.id, label: p.label.en, href: p.en })),
 	{
 		// A different page, not an anchor — and that is why it was the one
 		// entry that was already right.
@@ -81,4 +129,4 @@ function productHref(id) {
 	return found ? found.href : '/business';
 }
 
-module.exports = { PRODUCT_ANCHORS, PRODUCT_LINKS, productHref };
+module.exports = { PRODUCT_ANCHORS, PRODUCT_LINKS, TOOL_PAGES, productHref, toolHref };

@@ -110,9 +110,10 @@ export const PLATFORM_LABELS: Readonly<Record<string, string>> = {
  * Built and connectable, but publishing NOWHERE today — the honest limit that
  * has to travel with any claim about publishing, or the next correction is a
  * founder expecting a post that never goes out. Pin of the backend's
- * `socialPlatforms.GATED_PLATFORMS`.
+ * `socialPlatforms.GATED_PLATFORMS` (2026-11-24: TikTok and YouTube, waiting on
+ * the platforms' own audits; LinkedIn moved to publishable on 2026-09-03).
  */
-export const GATED_NETWORKS: readonly string[] = ['linkedin'];
+export const GATED_NETWORKS: readonly string[] = ['tiktok', 'youtube'];
 
 const label = (p: string) => PLATFORM_LABELS[p] ?? p;
 
@@ -133,7 +134,13 @@ export function gatedNetworks(): string[] {
  */
 export function marketProExtraPublishNetworks(): string[] {
   const pro = new Set(TIER_LIMITS.professional.platforms);
-  return TIER_LIMITS.marketPro.platforms.filter((p) => !pro.has(p)).map(label);
+  const auto = new Set(AUTOPILOT_PLATFORMS);
+  // A network the automatic month already reaches is named by the autopilot
+  // clause; naming it again here ("LinkedIn are connected too") is both
+  // redundant and ungrammatical.
+  return TIER_LIMITS.marketPro.platforms
+    .filter((p) => !pro.has(p) && !auto.has(p))
+    .map(label);
 }
 
 /** Networks the automatic month reaches that Professional does not. */

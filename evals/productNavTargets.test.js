@@ -35,6 +35,8 @@ const stripComments = (s) =>
 
 const PAGE = read('app/(en)/business/BusinessPageContent.tsx');
 const NAV = read('app/(en)/business/components/BusinessNav.tsx');
+const MOBILE = read('app/(en)/business/components/BusinessMobileMenu.tsx');
+const { routeFile } = require('./lib/routeFile');
 
 /** Every id the /business page renders, literal or from the vocabulary. */
 function renderedIds() {
@@ -82,9 +84,10 @@ test('every in-page product link lands on an id that exists', async (t) => {
 		await t.test(`${link.label} -> ${link.href}`, () => {
 			const [, hash] = link.href.split('#');
 			if (!hash) {
-				// A different page is a route, not an anchor, and is the one
-				// entry that was already right.
-				assert.match(link.href, /^\/[a-z0-9-]+$/);
+				// A different page is a route, not an anchor: it must be a page
+				// that exists (the product pages, /products/*, since 2026-12-02).
+				assert.match(link.href, /^(\/[a-z0-9-]+)+$/);
+				assert.ok(routeFile(ROOT, link.href), `${link.href} is not a page in app/`);
 				return;
 			}
 			assert.ok(
@@ -136,20 +139,19 @@ test('ONE vocabulary — the two menus cannot drift', async (t) => {
 	await t.test('the desktop dropdown reads it', () => {
 		const code = stripComments(NAV);
 		assert.match(code, /from '\.\.\/productLinks'/);
-		for (const id of ['businessPlan', 'moil360', 'hiring']) {
-			assert.ok(
-				code.includes(`productHref('${id}')`),
-				`${id} is still a hand-written href in the dropdown`,
-			);
-		}
+		// The product pages come from TOOL_PAGES, hiring from productHref.
+		assert.match(code, /TOOL_PAGES\.map\(/);
+		assert.match(code, /href=\{toolHref\(tool\.id, lang\)\}/);
+		assert.ok(code.includes(`productHref('hiring')`), 'hiring is a hand-written href in the dropdown');
 	});
 
-	await t.test('the mobile menu reads it', () => {
-		const code = stripComments(PAGE);
-		const i = code.indexOf('const mobileItems');
-		assert.ok(i > -1);
-		const block = code.slice(i, code.indexOf('];', i));
-		assert.match(block, /PRODUCT_LINKS\.map/);
+	await t.test('the mobile menu reads it, on every page that uses it', () => {
+		// The menu renders the product pages itself, so a page that passes
+		// its own items (pricing, compare, brand pages) cannot leave them out.
+		const code = stripComments(MOBILE);
+		assert.match(code, /from '\.\.\/productLinks'/);
+		assert.match(code, /TOOL_PAGES\.map\(/);
+		assert.match(code, /href=\{toolHref\(tool\.id, lang\)\}/);
 	});
 
 	await t.test('neither file re-types a product href', () => {

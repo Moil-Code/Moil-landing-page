@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './business.css';
+import './venture.css';
 import { moilOffers, priceValidUntil } from '../../../src/common/seo/offers';
 import { baseURL1 } from '../../../src/common/constants/baseUrl';
 import { en } from '../../../src/common/translations/en';
@@ -242,7 +243,7 @@ export default function BusinessLayout({
             "name": "Moil",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
-            "description": "Moil is the AI co-founder for small business owners. Owners shouldn\u2019t have to be everything on top of the real job. Moil learns the business once, builds a brain that compounds, thinks with them, and does the work \u2014 research, plans, documents \u2014 and, on Market Pro, writes the whole month of content, on brand, in English or Spanish.",
+            "description": "Moil is the AI co-founder for small business owners. Owners shouldn\u2019t have to be everything on top of the real job. Moil learns the business once, builds a brain that compounds, thinks with them, and does the work \u2014 research, plans, documents, invoices, customer follow-up, the inbox \u2014 asking before anything goes out to a customer, and, on Market Pro, writes the whole month of content, on brand, in English or Spanish.",
             "url": `${baseURL1}/business`,
             "screenshot": `${baseURL1}/og_image_v2.jpg`,
             // Shared offer bodies — see src/common/seo/offers.ts.
@@ -254,6 +255,12 @@ export default function BusinessLayout({
               "AI Market Research",
               "24/7 Coaching",
               "Documents",
+              "Quotes, invoices and bank statement import",
+              "Customer records, follow-ups and booking links",
+              "Inbox triage with replies drafted for approval",
+              "Routines: recurring work on a schedule",
+              "Job posts and applicants",
+              "Approval before anything goes out to a customer",
               "Moil360 — the month written automatically (Market Pro)",
               "Bilingual English & Spanish"
             ]
@@ -280,7 +287,7 @@ export default function BusinessLayout({
             "@context": "https://schema.org",
             "@type": "Article",
             "headline": "Moil is the AI co-founder for small business owners",
-            "description": "Moil learns the business once, builds a brain that compounds, thinks with them, and does the work \u2014 research, plans, documents \u2014 and, on Market Pro, writes the whole month of content, on brand, in English or Spanish.",
+            "description": "Moil learns the business once, builds a brain that compounds, thinks with them, and does the work \u2014 research, plans, documents, invoices, customer follow-up, the inbox \u2014 asking before anything goes out to a customer, and, on Market Pro, writes the whole month of content, on brand, in English or Spanish.",
             "url": `${baseURL1}/business`,
             "datePublished": "2025-01-15",
             // From scripts/page-dates.mjs — the same date the sitemap declares.

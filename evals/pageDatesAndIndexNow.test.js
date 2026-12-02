@@ -43,9 +43,14 @@ describe('page dates (8.4)', () => {
 		assert.doesNotMatch(code, /lastModified: today/);
 		assert.doesNotMatch(code, /new Date\(\)/);
 		assert.equal((sitemap.match(/lastModified: dateFor\('/g) || []).length, sitemapRoutes.length);
-		// The mapped Spanish entry reads its date the same way, keyed on the page path.
-		assert.equal(dynamicEntries, 1, 'exactly one mapped sitemap entry (the reviewed Spanish pages)');
+		// The two mapped entries read their dates the same way, keyed on the
+		// page path: the reviewed Spanish pages, and the product pages
+		// (TOOL_PAGES in app/(en)/business/productLinks.js).
+		assert.equal(dynamicEntries, 2, 'exactly two mapped sitemap entries (reviewed Spanish pages, product pages)');
 		assert.match(code, /lastModified: dateFor\(p\.path\)/);
+		assert.match(code, /lastModified: dateFor\(tool\.en\)/);
+		const { TOOL_PAGES } = require('../app/(en)/business/productLinks');
+		for (const tool of TOOL_PAGES) assert.ok(dates[tool.en], `${tool.en} is in the sitemap and has no entry in pageDates.json`);
 	});
 	it('the dates are not all one date (the blog\'s own rule, ported)', () => {
 		assert.ok(new Set(Object.values(dates)).size > 1, 'every route shares one lastmod — dates are not being derived');

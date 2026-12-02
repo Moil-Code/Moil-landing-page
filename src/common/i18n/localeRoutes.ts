@@ -30,6 +30,14 @@ export const LOCALE_TWINS: ReadonlyArray<Readonly<Record<TwinLang, string>>> = [
   // `reviewed` in src/common/es/esPages.ts.
   { en: '/compare/moil-vs-buffer', es: '/es/compare/moil-vs-buffer' },
   { en: '/compare/moil-vs-chatgpt', es: '/es/compare/moil-vs-chatgpt' },
+  // Product pages (2026-12-02). Same list as TOOL_PAGES in
+  // app/(en)/business/productLinks.js (evals/toolPages.test.js pins the two
+  // together). The Spanish halves are drafts: the toggle reaches them, while
+  // indexing and hreflang wait on `reviewed` in src/common/es/esTwinPages.ts.
+  { en: '/products/crm', es: '/es/productos/crm' },
+  { en: '/products/money', es: '/es/productos/dinero' },
+  { en: '/products/business-plan', es: '/es/productos/plan-de-negocio' },
+  { en: '/products/moil-360', es: '/es/productos/moil-360' },
 ];
 
 /** The twin pair a path belongs to, in either language, or null. */

@@ -44,7 +44,7 @@ export const PLANS: Record<PlanKey, { name: string; price: string; description: 
     name: 'Moil Professional',
     price: '25',
     description:
-      'Professional $25/month — ask the co-founder for anything and it produces the finished work: research, plans, documents, brand assets, flyers, decks. It also schedules and publishes the posts you approve to Facebook and Instagram.',
+      'Professional $25/month — ask the co-founder for anything and it produces the finished work: research, plans, invoices, quotes and receipts, brand assets, flyers. It also schedules and publishes the posts you approve to Facebook and Instagram.',
     unitDescription: 'Ask for anything; it makes it',
   },
   marketPro: {

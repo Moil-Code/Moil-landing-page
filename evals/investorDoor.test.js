@@ -113,8 +113,8 @@ describe('EN door lock', () => {
 		assert.match(problem, /moilPrice: '\$75'/);
 		assert.doesNotMatch(problem, /Starts at just \$25/);
 		assert.ok(
-			page.indexOf('id="identity"') < page.indexOf('id="problem"'),
-			'Traditional Consultants is demoted below identity',
+			page.indexOf('<BrainSection />') > 0 && page.indexOf('<BrainSection />') < page.indexOf('id="problem"'),
+			'Traditional Consultants is demoted below the product tour (it was below #identity until the 2026-12-02 redesign)',
 		);
 		assert.ok(
 			page.indexOf('id="problem"') < page.indexOf('id="tiers"'),
@@ -146,7 +146,7 @@ describe('EN pricing lock', () => {
 		// the first screen must reference it and the source must still lead with
 		// the research/plan/documents work.
 		assert.match(firstScreen, /pricingCopy\.en\.heroSub/);
-		assert.match(read('src/common/seo/pricingCopy.ts'), /Professional is \$\{pro\} a month for the research, plan and documents/);
+		assert.match(read('src/common/seo/pricingCopy.ts'), /Professional is \$\{pro\} a month for the research, plan, invoices and quotes/);
 		assert.match(layout, /Thirty days of content on brand\. Research, plans, documents\./);
 		assert.doesNotMatch(firstScreen, /Stop Wearing/);
 		assert.doesNotMatch(firstScreen, /10 job postings/);

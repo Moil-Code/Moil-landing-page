@@ -56,13 +56,13 @@ function joinNames(names: string[], and: string): string {
   return `${names.slice(0, -1).join(', ')} ${and} ${names[names.length - 1]}`;
 }
 
-/** "LinkedIn as well as Instagram and Facebook, " — or nothing at all. */
+/** "LinkedIn as well as Instagram and Facebook " — or nothing at all. */
 function extraNetworksClause(lang: CopyLang): string {
   const extra = marketProExtraNetworks();
   if (extra.length === 0) return '';
   return lang === 'en'
-    ? `${joinNames(extra, 'and')} as well as Instagram and Facebook, `
-    : `${joinNames(extra, 'y')} además de Instagram y Facebook, `;
+    ? `${joinNames(extra, 'and')} as well as Instagram and Facebook `
+    : `${joinNames(extra, 'y')} además de Instagram y Facebook `;
 }
 
 /**
@@ -116,38 +116,38 @@ export type PricingCopy = {
 export const pricingCopy: Readonly<Record<CopyLang, PricingCopy>> = {
   en: {
     meta: `Moil, the AI co-founder for small business owners: research, a real plan, and a taste of the studio. ${pro}/mo. The whole month written for you: ${mp}.`,
-    metaPricing: `Professional, ${pro} a month: research, a plan, documents and a taste of the studio. Market Pro, ${mp}: Moil360 writes your whole month. English and Spanish.`,
-    professional: `Professional, ${pro} a month: the co-founder — research, a plan you can take to a lender, coaching and documents — plus a taste of the studio: ${proPosts} posts a week with generated images, which you approve and publish yourself. No automatic month, no video, no carousels.`,
-    marketPro: `Market Pro, ${mp} a month: everything in Professional, and Moil360 writes your whole month — ${mpPosts} posts a week, carousels, video, ${extraNetworksClause('en')}and publishing on autopilot to Instagram and Facebook.${extraPublishClause('en')}`,
+    metaPricing: `Professional, ${pro} a month: research, a plan, invoices and a taste of the studio. Market Pro, ${mp}: Moil360 writes your whole month. English and Spanish.`,
+    professional: `Professional, ${pro} a month: the co-founder — research, a plan you can take to a lender, coaching, invoices and quotes — plus a taste of the studio: ${proPosts} posts a week with generated images, which you approve and publish yourself. No automatic month, no video, no carousels.`,
+    marketPro: `Market Pro, ${mp} a month: everything in Professional, and Moil360 writes your whole month — ${mpPosts} posts a week, carousels and video — then publishes to ${extraNetworksClause('en') || 'Instagram and Facebook '}once you approve it, or on its own if you switch Autopilot to auto.${extraPublishClause('en')}`,
     split: `Professional is ${pro} a month; the whole month written for you is Market Pro at ${mp}.`,
-    professionalTagline: `Professional ${pro}: research, plan and documents, plus a taste of the studio.`,
+    professionalTagline: `Professional ${pro}: research, a plan, invoices and quotes, plus a taste of the studio.`,
     marketProTagline: `Market Pro ${mp}: the whole month written for you, plus research, plans and documents.`,
     professionalFeature: `A taste of the studio: ${proPosts} posts a week, with images, that you approve and publish`,
     marketProFeature: `The whole month written for you: ${mpPosts} posts a week, on brand`,
-    faqCost: `Market Pro is ${mp} a month: the whole month written for you, plus the work — research, plans, documents. Professional is ${pro} a month: the research, plan and documents, plus a taste of the studio. The first conversation is free and needs no card.`,
+    faqCost: `Market Pro is ${mp} a month: the whole month written for you, plus the work — research, plans, documents. Professional is ${pro} a month: the research, plan, invoices and quotes, plus a taste of the studio. The first conversation is free and needs no card.`,
     madeItem: `Market Pro is ${mp}. Professional is ${pro}: the work, plus a taste of the studio.`,
     trustBoth: `Professional ${pro} · Market Pro ${mp}`,
     finalCta: `Your business plan, your market research, and a taste of the studio from ${pro} a month. The whole month written for you at ${mp}. In English and Spanish.`,
     guides: `Guides: how to write the plan, which AI plan generator to use, and how a month of content gets written — Professional ${pro}/month, the whole month on Market Pro ${mp}/month.`,
-    heroSub: `Market Pro is the AI co-founder: learns once, thinks with you, does the work, and writes the month in English or Spanish. Professional is ${pro} a month for the research, plan and documents, plus a taste of the studio.`,
+    heroSub: `Market Pro is the AI co-founder: learns once, thinks with you, does the work, and writes the month in English or Spanish. Professional is ${pro} a month for the research, plan, invoices and quotes, plus a taste of the studio.`,
     entityPrice: `Professional is ${pro} a month; the whole month written for you is Market Pro at ${mp}.`,
   },
   es: {
     meta: `Moil, el socio de IA para dueños de negocio: investigación, un plan real y una probadita del estudio. ${pro}/mes. El mes completo escrito para ti: ${mp}.`,
-    metaPricing: `Professional, ${pro} al mes: investigación, plan, documentos y una probadita del estudio. Market Pro, ${mp}: Moil360 escribe tu mes completo. Inglés y español.`,
-    professional: `Professional, ${pro} al mes: el socio — investigación, un plan que puedes llevar al banco, asesoría y documentos — más una probadita del estudio: ${proPosts} publicaciones a la semana con imágenes generadas, que tú apruebas y publicas. Sin mes automático, sin video, sin carruseles.`,
-    marketPro: `Market Pro, ${mp} al mes: todo lo de Professional, y Moil360 escribe tu mes completo: ${mpPosts} publicaciones a la semana, carruseles, video, ${extraNetworksClause('es')}y publicación en piloto automático en Instagram y Facebook.${extraPublishClause('es')}`,
+    metaPricing: `Professional, ${pro} al mes: investigación, plan, facturas y una probadita del estudio. Market Pro, ${mp}: Moil360 escribe tu mes completo. Inglés y español.`,
+    professional: `Professional, ${pro} al mes: el socio — investigación, un plan que puedes llevar al banco, asesoría, facturas y cotizaciones — más una probadita del estudio: ${proPosts} publicaciones a la semana con imágenes generadas, que tú apruebas y publicas. Sin mes automático, sin video, sin carruseles.`,
+    marketPro: `Market Pro, ${mp} al mes: todo lo de Professional, y Moil360 escribe tu mes completo: ${mpPosts} publicaciones a la semana, carruseles y video, y luego publica en ${extraNetworksClause('es') || 'Instagram y Facebook '}cuando tú apruebas, o por su cuenta si cambias Autopilot a automático.${extraPublishClause('es')}`,
     split: `Professional es ${pro} al mes; el mes completo escrito para ti es Market Pro a ${mp}.`,
-    professionalTagline: `Professional ${pro}: la investigación, el plan y los documentos, más una probadita del estudio.`,
+    professionalTagline: `Professional ${pro}: la investigación, el plan, facturas y cotizaciones, más una probadita del estudio.`,
     marketProTagline: `Market Pro ${mp}: el mes completo escrito para ti, más la investigación, los planes y los documentos.`,
     professionalFeature: `Una probadita del estudio: ${proPosts} publicaciones a la semana, con imágenes, que tú apruebas y publicas`,
     marketProFeature: `El mes completo escrito para ti: ${mpPosts} publicaciones a la semana, con tu marca`,
-    faqCost: `Market Pro es ${mp} al mes: el mes completo escrito para ti, más el trabajo — investigación, planes, documentos. Professional es ${pro} al mes: la investigación, el plan y los documentos, más una probadita del estudio. La primera conversación es gratis y no pide tarjeta.`,
+    faqCost: `Market Pro es ${mp} al mes: el mes completo escrito para ti, más el trabajo — investigación, planes, documentos. Professional es ${pro} al mes: la investigación, el plan, facturas y cotizaciones, más una probadita del estudio. La primera conversación es gratis y no pide tarjeta.`,
     madeItem: `Market Pro es ${mp}. Professional es ${pro}: el trabajo, más una probadita del estudio.`,
     trustBoth: `Professional ${pro} · Market Pro ${mp}`,
     finalCta: `Tu plan de negocios, tu investigación de mercado y una probadita del estudio desde ${pro} al mes. El mes completo escrito para ti por ${mp}. En inglés y español.`,
     guides: `Guías: cómo escribir el plan, qué generador de planes con IA usar, y cómo se escribe un mes de contenido — Professional ${pro}/mes, el mes completo en Market Pro ${mp}/mes.`,
-    heroSub: `Market Pro es el socio: aprende una vez, piensa contigo, hace el trabajo y escribe el mes en inglés o en español. Professional es ${pro} al mes por la investigación, el plan y los documentos, más una probadita del estudio.`,
+    heroSub: `Market Pro es el socio: aprende una vez, piensa contigo, hace el trabajo y escribe el mes en inglés o en español. Professional es ${pro} al mes por la investigación, el plan, facturas y cotizaciones, más una probadita del estudio.`,
     entityPrice: `Professional es ${pro} al mes; el mes completo escrito para ti es Market Pro a ${mp}.`,
   },
 };

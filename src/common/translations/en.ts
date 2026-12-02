@@ -1,4 +1,5 @@
 import { pricingCopy } from '../seo/pricingCopy';
+import { TIER_LIMITS } from '../seo/tierLimits';
 
 export const en = {
   // Common
@@ -80,15 +81,15 @@ export const en = {
       headline: 'You shouldn\'t have to be',
       headlineHighlight: 'everything',
       headlineLine2: 'on top of the real job.',
-      subheadline: 'Moil learns the business once, builds a brain that compounds, thinks with you, and does the work. Research, plans, documents, and thirty days of content on brand, in English or Spanish.',
+      subheadline: 'Moil learns the business once, builds a brain that compounds, thinks with you, and does the work, across your plan, your customers, your invoices and your inbox, and asks before anything goes out. Research, plans, documents, and thirty days of content on brand, in English or Spanish.',
       cta: 'Start free \u2014 no card',
       ctaSecondary: 'See Market Pro',
       trustLabel: 'Why business owners choose Moil',
       trust: [
         'Ask for anything \u2014 it makes it',
-        'It remembers your business',
+        'One memory across every job',
+        'Nothing goes out without your OK',
         'English and Spanish',
-        'Start free \u2014 no card',
       ],
       previewKicker: 'Moil business preview',
       previewStatus: 'Live',
@@ -202,34 +203,15 @@ export const en = {
     },
     aeoAnswer: {
       label: 'What is Moil?',
-      body: 'Moil is the AI co-founder for small business owners.\n\nOwners shouldn\u2019t have to be everything on top of the real job. Moil learns the business once, builds a brain that compounds, thinks with them, and does the work \u2014 research, plans, documents \u2014 and, on Market Pro, writes the whole month of content, on brand, in English or Spanish.',
-      lastUpdated: 'Last updated: September 2026',
-    },
-    // Breadth made visible. "Does everything" reads as nothing; a list of real
-    // deliverables reads as everything. Every item below maps to a capability that
-    // actually exists in the product backend.
-    made: {
-      tag: 'One conversation. Finished work.',
-      headline: 'Things owners asked Moil for',
-      headlineHighlight: 'last month.',
-      items: [
-        'A 12-page study of their local market',
-        'An investor-ready business plan',
-        'A Tuesday flyer, on brand, in both languages',
-        '30 days of posts, written in their voice',
-        'A pitch deck for a bank meeting',
-        'A week of shifts for five employees',
-        'A job description for a role they were dreading writing',
-        'Follow-ups to the customers who never replied',
-      ],
-      footnote: 'It already knows the business, so none of these start from a blank page.',
+      body: 'Moil is the AI co-founder for small business owners.\n\nOwners shouldn\u2019t have to be everything on top of the real job. Moil learns the business once, builds a brain that compounds, thinks with them, and does the work \u2014 research, plans, documents, invoices, customer follow-up, the inbox \u2014 asking before anything goes out to a customer, and, on Market Pro, writes the whole month of content, on brand, in English or Spanish.',
+      lastUpdated: 'Last updated: November 2026',
     },
     // The tier split, stated once. $25 makes things when asked; $75 also runs the
     // month unasked. Every other pricing mention on the site must agree with this.
     tiers: {
       tag: 'Two plans',
-      headline: 'Ask, or',
-      headlineHighlight: 'autopilot.',
+      headline: 'Ask it, or let it',
+      headlineHighlight: 'write the month.',
       subheadline: 'Both plans are the same co-founder, with the same memory of your business. The difference is whether you ask for the work or it arrives on its own.',
       proName: 'Professional',
       proPrice: '$25',
@@ -238,17 +220,19 @@ export const en = {
       maxName: 'Market Pro',
       maxPrice: '$75',
       maxPeriod: 'per month',
-      maxLine: 'It also runs your month, without you asking.',
+      maxLine: 'It also writes your month without you asking, and posts it once you approve.',
       featureCol: 'What you get',
       rows: [
         ['The co-founder \u2014 ask for anything', 'Yes', 'Yes'],
         ['Remembers your business between sessions', 'Yes', 'Yes'],
-        ['Market research', 'Yes', 'Higher limits'],
-        ['Business plan and documents', 'Yes', 'Higher limits'],
+        ['Market research, with sources', 'Yes', 'Yes'],
+        ['A business plan you can take to a lender', 'Yes', 'Yes'],
         ['Brand DNA \u2014 colours, fonts, voice', 'Yes', 'Yes'],
-        ['Images, flyers and docs on request', 'Yes', 'Higher limits'],
-        ['Word documents, spreadsheets and decks', 'Yes', 'Yes'],
-        ['Schedules and publishes to Facebook, Instagram, TikTok and YouTube', 'Yes', 'Yes'],
+        ['Images and flyers on request', `${TIER_LIMITS.professional.generatedPhotosPerWeek} generated photos a week`, 'No weekly limit'],
+        ['Invoices, quotes and receipts', 'Yes', 'Yes'],
+        ['Word documents, spreadsheets and decks', 'Not included', 'Included'],
+        ['Schedules and publishes to Instagram and Facebook, after you approve', 'Yes', 'Yes'],
+        ['Publishes to LinkedIn', 'Not included', 'Included'],
         ['Coaching and accountability', 'Yes', 'Yes'],
         ['English and Spanish', 'Yes', 'Yes'],
         ['Moil360 \u2014 your month written automatically', 'Not included', 'Included'],
@@ -256,6 +240,526 @@ export const en = {
       ],
       note: 'The first conversation is free and needs no card.',
       cta: 'Start free \u2014 no card',
+    },
+    // POSITIONING (2026-11-24): the space Moil can credibly own is not "AI co-founder"
+    // (CoFounder.AI, Gusto, ZenBusiness and others use the phrase) and not "all-in-one"
+    // (every suite says it). It is ONE memory across the jobs of a running business,
+    // work that actually gets done, and a hard promise that nothing reaches a customer
+    // without the owner's tap, in English and Spanish. Every ask below maps to a
+    // capability that exists; evals/positioningSpace.test.js pins that.
+    // The agent section (AgentSection, 2026-12-02): every product works with one
+    // agent, the Co-founder chat, opened from "Ask Moil" across the app. What it
+    // can do comes from the app code (Business-plan-Staging service/cofounder,
+    // Moil-crm-backend coachTools, moil360Assistant): asked work inside Moil runs;
+    // what goes out to people waits for a tap. The app's own copy rule: never
+    // "autonomous", never "approves every action". Names and figures invented.
+    agent: {
+      tag: 'The Moil agent',
+      headline: 'Ask in plain words.',
+      headlineHighlight: 'Moil does the work.',
+      sub: 'Every part of Moil works with one agent, your co-founder. Ask by voice or text, in English or Spanish, and it does the work in your CRM, your money, your plan and your posts. What goes out to people waits for your OK.',
+      chrome: { head: 'Moil’s plan', you: 'You', composer: 'Ask anything' },
+      run: {
+        label: 'The Moil co-founder chat: the owner asks who owes money and who needs a follow-up, Moil checks Money and the CRM, drafts a payment reminder and two follow-up emails, and waits for approval before sending them.',
+        ask: 'Who owes me money, and who should I follow up with this week? Draft the reminders and the emails for me to approve.',
+        reply: 'Buda Cafe is 4 days late on $480, and two deals have waited a week for a reply. Everything is drafted for you to check.',
+        progress: '3 of 4 done',
+        steps: [
+          { agent: 'Money', text: 'Checked your open invoices', status: 'Done' },
+          { agent: 'CRM', text: 'Found 2 deals with no reply in 7 days', status: 'Done' },
+          { agent: 'Mail', text: 'Drafted a reminder and 2 follow-ups', status: 'Done' },
+          { agent: 'Mail', text: 'Send the 3 emails', status: 'Needs your OK below', waiting: true },
+        ],
+        card: {
+          title: '3 emails are ready',
+          note: 'Nothing is sent until you approve.',
+          items: [
+            { title: 'Buda Cafe', sub: 'Payment reminder for $480, 4 days late' },
+            { title: 'Mesa Verde Apartments', sub: 'Following up on your $4,100 quote' },
+            { title: 'Pecan Street Lofts', sub: 'Turnover repairs: a time this week?' },
+          ],
+          edit: 'Edit',
+          approve: 'Approve and send',
+        },
+      },
+      productsTitle: 'What you can ask it to do',
+      products: [
+        { tool: 'crm', title: 'In the CRM', items: ['Add a contact, a deal or a task', 'Move a deal to the next stage', 'Find leads by kind of business and city', 'Draft follow-ups that stop when they reply'] },
+        { tool: 'money', title: 'In Money', items: ['Draft an invoice, a quote or a bill', 'Record a payment you received', 'Draft a reminder for a late invoice', 'Show who owes you, and how late'] },
+        { tool: 'businessPlan', title: 'In your business plan', items: ['Research your market, with sources', 'Rewrite a section of your plan', 'Build a new version from your answers', 'Turn the plan into next steps'] },
+        { tool: 'moil360', title: 'In Moil 360', items: ['Plan the month of posts', 'Write captions in your voice', 'Make images and carousels', 'Move or edit a scheduled post'] },
+      ],
+      note: 'Emails, invoices, posts and anything else that goes out to people wait for your tap. Moil never moves your money.',
+      cta: 'Start free — no card',
+    },
+    hats: {
+      tag: 'One place. Seven jobs off your plate.',
+      headline: 'Every job you were doing after hours,',
+      headlineHighlight: 'in one place.',
+      subheadline: 'Moil is not seven apps stitched together. It is one co-founder with one memory of your business, doing the work that used to be seven separate jobs, and asking before anything goes out to a customer.',
+      askLabel: 'Try asking',
+      jobsLabel: 'The seven jobs',
+      panelNote: 'Type it or say it, in English or Spanish. Moil already knows your business, so nothing starts from a blank page.',
+      teamTitle: 'Your co-founder',
+      memoryLabel: 'One memory across every job',
+      composer: 'Ask Moil anything\u2026',
+      items: [
+        {
+          name: 'The Strategist',
+          job: 'Thinks the business through with you.',
+          tool: 'Business plan',
+          asks: [
+            'Size the market for custom cakes in my county.',
+            'Turn my numbers into a 3-year plan I can take to a lender.',
+            'Rewrite the pricing section of my plan, and keep the old version.',
+          ],
+        },
+        {
+          name: 'The Marketing Team',
+          job: 'Plans the month and makes the posts.',
+          tool: 'Moil 360',
+          asks: [
+            'Plan next month around our holiday orders.',
+            'Make a carousel from my own photos.',
+            'Schedule tomorrow’s post for 9am.',
+          ],
+        },
+        {
+          name: 'The Sales Team',
+          job: 'Keeps every customer and follow-up straight.',
+          tool: 'CRM',
+          asks: [
+            'Add Maria as a contact and book her a call on Friday.',
+            'Who haven’t I heard from in 60 days? Draft a win-back email.',
+            'Share a booking link for Tuesday tastings.',
+          ],
+        },
+        {
+          name: 'The Bookkeeper',
+          job: 'Quotes, invoices and what you are owed.',
+          tool: 'Money',
+          asks: [
+            'Invoice Buda Cafe $480, due in 14 days.',
+            'Make a quote for 3 hours of consulting at $85.',
+            'Who owes me money, and how late are they?',
+          ],
+        },
+        {
+          name: 'The Chief of Staff',
+          job: 'Your inbox, your day, your standing orders.',
+          tool: 'Inbox & routines',
+          asks: [
+            'Triage my inbox.',
+            'Every Monday at 8am, send me last week’s sales.',
+            'What do I need to do today?',
+          ],
+        },
+        {
+          name: 'The Hiring Manager',
+          job: 'Writes the job post and reads the applicants.',
+          tool: 'Hiring',
+          asks: [
+            'Draft a job post for a part-time baker’s assistant.',
+            'Who applied, and what did they say?',
+          ],
+        },
+        {
+          name: 'The Office Manager',
+          job: 'Your team, your access and your records.',
+          tool: 'Team',
+          asks: [
+            'Invite my bookkeeper to the workspace.',
+            'Pause everything while I am away.',
+            'Show me what Moil did for me this week.',
+          ],
+        },
+      ],
+      footnote: 'Some jobs depend on your plan and on the accounts you connect, like your mailbox, calendar or payments. Teammates are a Market Pro feature.',
+      cta: 'Start free — no card',
+    },
+    runs: {
+      tag: 'It does the work. You keep the final say.',
+      headline: 'Run by Moil.',
+      headlineHighlight: 'Approved by you.',
+      subheadline: 'Most owners have tried AI. Few have it running the business: a tool that only drafts leaves the work with you, and a tool that acts without asking is a risk you cannot take. Moil does the work and shows you before anything leaves the building.',
+      stepsLabel: 'How a request runs',
+      // The example card. Every line is the step-1 ask run through the real flow:
+      // crm_create_invoice + a drafted email (both done), then the send waits.
+      demo: {
+        label: 'Example',
+        from: 'You',
+        ask: 'Invoice Buda Cafe $480, due in 14 days, and draft a thank-you email.',
+        planTitle: 'Moil\u2019s plan',
+        steps: [
+          { text: 'Create the invoice: Buda Cafe, $480, due in 14 days', state: 'done' },
+          { text: 'Draft a thank-you email to Buda Cafe', state: 'done' },
+          { text: 'Send the invoice and the email', state: 'waits' },
+        ],
+        doneLabel: 'Done',
+        waitsLabel: 'Waiting for your OK',
+        approve: 'Approve and send',
+        edit: 'Edit first',
+        tools: ['Money', 'CRM'],
+        progress: '2 of 3 done',
+        guard: 'Nothing is sent until you approve.',
+      },
+      steps: [
+        { title: 'You say it in plain words', desc: 'Type or speak, in English or Spanish: “Invoice Buda Cafe $480, due in 14 days, and draft a thank-you email.”' },
+        { title: 'Moil shows its plan', desc: 'A short list of steps, who does each one, and which of them will wait for your OK.' },
+        { title: 'Specialists do the work', desc: 'Your plan, customers, money, content and inbox are handled by specialists that share one memory of your business. You can watch, stop a run, or pause everything.' },
+        { title: 'You approve what goes out', desc: 'Emails, payment reminders, posts and offers wait for your tap, and you get a plain summary of what changed.' },
+      ],
+      waitsTitle: 'Always waits for your OK',
+      waitsBadge: 'You approve',
+      waits: [
+        'Emails and payment reminders to customers',
+        'Posts to your social accounts',
+        'Messages and offers to job candidates',
+        'Removing a teammate or changing their role',
+      ],
+      confirmTitle: 'Always shows a confirm card first',
+      confirmBadge: 'You confirm',
+      confirm: [
+        'Deleting or merging records',
+        'Importing a list or a bank statement',
+        'Rewriting a section of your business plan',
+        'Reversing a payment',
+      ],
+      neverTitle: 'Never, even if you ask',
+      neverBadge: 'Blocked',
+      never: [
+        'Move your money',
+        'Refund a payment',
+        'Delete your data',
+        'Change your password',
+        'Sign a contract for you',
+      ],
+      footnote: 'Plan and billing changes are always yours to make; Moil points you to the right screen. Every run is on record, so you can see what happened and when.',
+      cta: 'Start free — no card',
+    },
+    // ── REDESIGN STEP 2 (docs/LANDING_DASHBOARD_REDESIGN_STRATEGY.md) ──
+    // Three product sections: CRM, Money, and the brain. Every claim below was
+    // seen working in the live app (employer-beta, 2026-12-02). Which plan
+    // includes what is decision D1 and deliberately not stated here.
+    // Names and amounts in the mocks are invented.
+    crm: {
+      tag: 'CRM',
+      more: 'More about the CRM',
+      headline: 'Every customer and follow-up,',
+      headlineHighlight: 'in one place.',
+      sub: 'Contacts, companies and deals sit next to your inbox and calendar, in the same place as your plan and your content. Moil keeps the pipeline current, drafts the next email, and shows you who is still waiting for a reply.',
+      points: [
+        { title: 'A pipeline you can see', desc: 'Every open deal on one board, by stage, with what it is worth and what is likely to close this month.' },
+        { title: 'Find your next customers', desc: 'Search for businesses and people that fit yours, by kind of business, city and ZIP code, and add the ones you want.' },
+        { title: 'Follow-ups that stop when they reply', desc: 'Follow-up emails go out on a schedule until someone answers, then stop on their own.' },
+        { title: 'Bookings land in your calendar', desc: 'Share a booking link or add it to your website. Appointments sit next to your Google or Outlook events.' },
+        { title: 'Nobody left on read', desc: 'See which customer emails from the last 30 days nobody on your team has answered yet.' },
+      ],
+      footnote: 'Email, calendar and prospect search use the accounts you connect. Looking for businesses is free; adding one uses a credit.',
+      cta: 'Start free — no card',
+      mock: {
+        label: 'The Moil CRM sales pipeline: open deals in New, Contacted, Qualified and Proposal columns, each with its value and owner.',
+        crumb: 'CRM',
+        nav: {
+          overview: 'Overview',
+          analytics: 'Analytics',
+          people: 'People',
+          contacts: 'Contacts',
+          companies: 'Companies',
+          pipeline: 'Pipeline',
+          deals: 'Deals',
+          work: 'Work',
+          appointments: 'Appointments',
+          inbox: 'Inbox',
+          outreach: 'Outreach',
+          followUps: 'Follow-up emails',
+        },
+        title: 'Sales pipeline',
+        sub: 'Every open deal, and the ones won or lost in the last 30 days.',
+        stages: 'Stages',
+        newDeal: 'New deal',
+        tabs: ['Board', 'List'],
+        open: 'Open',
+        weighted: 'Weighted',
+        openValue: '$42,600',
+        weightedValue: '$18,240',
+        columns: [
+          {
+            name: 'New', tone: 'blue', count: 12, sum: '$9,800',
+            cards: [
+              { title: 'Pecan Street Lofts', value: '$2,400', meta: 'Turnover repairs', tags: [{ label: 'Property mgmt', tone: 'blue' }], owner: 'AR', ownerTone: 'blue' },
+              { title: 'Oak Hollow HOA', value: '$1,150', meta: 'Common areas', tags: [], owner: 'JM', ownerTone: 'green' },
+            ],
+          },
+          {
+            name: 'Contacted', tone: 'orange', count: 8, sum: '$14,300',
+            cards: [
+              { title: 'Hill Country Rentals', value: '$6,500', meta: 'Replied yesterday', tags: [{ label: 'Hot', tone: 'red' }, { label: 'Referral', tone: 'purple' }], owner: 'AR', ownerTone: 'blue', lift: true },
+              { title: 'Lakeline Dental', value: '$900', meta: 'Follow-up 2 of 3', tags: [], owner: 'LP', ownerTone: 'orange' },
+            ],
+          },
+          {
+            name: 'Qualified', tone: 'purple', count: 6, sum: '$11,200',
+            cards: [
+              { title: 'Sunbelt Student Housing', value: '$7,800', meta: 'Site visit Thursday', tags: [{ label: 'Booked', tone: 'green' }], owner: 'JM', ownerTone: 'green' },
+            ],
+          },
+          {
+            name: 'Proposal', tone: 'green', count: 5, sum: '$7,300',
+            cards: [
+              { title: 'Mesa Verde Apartments', value: '$4,100', meta: 'Quote sent', tags: [{ label: 'Quote', tone: 'blue' }], owner: 'AR', ownerTone: 'blue' },
+            ],
+          },
+        ],
+      },
+    },
+    money: {
+      tag: 'Money',
+      more: 'More about Money',
+      headline: 'Know who owes you,',
+      headlineHighlight: 'and get paid.',
+      sub: 'Quotes, invoices, bills and recurring revenue in one view, tied to the customers in your CRM. Moil drafts the invoice and the reminder. Nothing is sent until you say so.',
+      points: [
+        { title: 'Quotes and invoices', desc: 'Send a quote, send the invoice, and see what is paid, still owed and overdue, by customer and by how late it is.' },
+        { title: 'Stripe and your bank statement', desc: 'Connect Stripe to bring in payments and subscriptions, or import a bank statement to fill in your books.' },
+        { title: 'Bills and recurring revenue', desc: 'Track the bills you owe and the subscriptions your customers pay you every month.' },
+        { title: 'Reports you can hand over', desc: 'Export invoices, quotes, payments and aging as CSV for your bookkeeper or accountant.' },
+      ],
+      rule: 'Moil never moves your money.',
+      ruleNote: 'It drafts invoices and reminders. You approve what goes out, and payments stay with you and Stripe.',
+      cta: 'Start free — no card',
+      mock: {
+        label: 'Moil Money overview: outstanding, overdue, collected this month and monthly recurring revenue, a bar chart of money in by month, and the latest invoices with their status.',
+        crumb: 'Money',
+        nav: {
+          overview: 'Overview',
+          getPaid: 'Get paid',
+          invoices: 'Invoices',
+          quotes: 'Quotes',
+          subscriptions: 'Subscriptions',
+          spend: 'Spend',
+          bills: 'Bills',
+          books: 'Books',
+          transactions: 'Transactions',
+          reports: 'Reports',
+        },
+        title: 'Money',
+        sub: 'Invoices, sales, bills and recurring revenue at a glance.',
+        importStatement: 'Import bank statement',
+        newInvoice: 'New invoice',
+        stats: [
+          { label: 'Outstanding', value: '$1,240', note: '3 open', trend: '' },
+          { label: 'Overdue', value: '$480', note: '1 overdue', trend: '' },
+          { label: 'Collected this month', value: '$3,915', note: '', trend: '+12%' },
+          { label: 'Monthly recurring', value: '$720', note: '1 active', trend: '' },
+        ],
+        chartTitle: 'Money in',
+        chartSub: 'Everything received each month.',
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        monthsShort: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+        tipLabel: 'November',
+        tipValue: '$4,980',
+        invoicesTitle: 'Invoices',
+        viewAll: 'View all',
+        head: { customer: 'Customer', due: 'Due', status: 'Status', amount: 'Amount' },
+        rows: [
+          { customer: 'Hill Country Rentals', initials: 'HC', tone: 'blue', due: 'Dec 12', status: 'Sent', statusTone: 'blue', amount: '$760' },
+          { customer: 'Buda Cafe', initials: 'BC', tone: 'orange', due: 'Nov 28', status: 'Overdue', statusTone: 'red', amount: '$480' },
+          { customer: 'Oak Hollow HOA', initials: 'OH', tone: 'green', due: 'Nov 20', status: 'Paid', statusTone: 'green', amount: '$1,150' },
+          { customer: 'Lakeline Dental', initials: 'LD', tone: 'purple', due: '—', status: 'Draft', statusTone: 'neutral', amount: '$900' },
+        ],
+      },
+    },
+    brain: {
+      tag: 'One memory',
+      headline: 'It learns the business once.',
+      headlineHighlight: 'Then it keeps up.',
+      sub: 'Everything Moil knows about your business, where each fact came from, and everything it did for you, in one place you can read and correct.',
+      panels: [
+        { title: 'What Moil knows', desc: 'Facts from your coach chats, your CRM and your content, each with its source. Add one, or remove one that is wrong.' },
+        { title: 'What Moil did', desc: 'A record of the work across customers, content, plans and hiring, and who did it: you, your team or your AI team.' },
+        { title: 'Routines', desc: 'Standing orders on your schedule, like a sales summary on the 1st of each month. Each run still waits for your OK before anything goes out.' },
+      ],
+      cta: 'Start free — no card',
+      mock: {
+        label: 'Moil keeps a memory of the business: facts with the source of each one, a log of the work done this week, and a routine waiting for approval.',
+        knowsTitle: 'What Moil knows',
+        knowsSub: 'Facts with where each one came from.',
+        facts: [
+          { title: 'Same-week installs, quoted in writing', sub: 'What sets you apart', source: 'CRM' },
+          { title: 'Homeowners renovating older houses', sub: 'Your ideal customer', source: 'Coach' },
+          { title: 'Prefers your own photos to generated ones', sub: 'Learned from your edits', source: 'Moil 360' },
+        ],
+        didTitle: 'What Moil did',
+        didLink: 'See all',
+        did: [
+          { title: 'Drafted 4 follow-up emails', sub: 'Waiting for your OK', meta: '7:02 AM' },
+          { title: 'Reminder ready for Buda Cafe', sub: '$480, 4 days late', meta: '6:45 AM' },
+          { title: 'Week of posts staged', sub: '5 posts, Monday to Friday', meta: 'Sun' },
+        ],
+        routineTitle: 'Every Monday: last week’s sales and who owes you',
+        routineNote: 'Ready. Nothing goes out until you say so.',
+        routineAction: 'Review',
+      },
+    },
+    // The app's own chrome inside the product mocks (sidebar, back link, Jump
+    // to box). Labels copied from the live app's menu, so the pictures read
+    // like the product. Spanish comes from the app's own Spanish menu.
+    appChrome: {
+      back: 'Moil',
+      jumpTo: 'Jump to\u2026',
+      askMoil: 'Ask Moil',
+      home: 'Home',
+      cofounder: 'Co-founder',
+      knows: 'What Moil knows',
+      did: 'What Moil did',
+      runBusiness: 'Run the business',
+      businessPlan: 'Business plan',
+      crm: 'CRM',
+      money: 'Money',
+      routines: 'Routines',
+      marketing: 'Marketing',
+      moil360: 'Moil 360',
+      brandDna: 'Brand DNA',
+      library: 'Content Library',
+    },
+    // Redesign step 4: Capabilities split into two bands, Moil 360 and plan &
+    // research. Same rules as crm/money/brain (evals/productSections.test.js):
+    // claims seen in the live app, no plan names or prices.
+    marketing: {
+      tag: 'Moil 360',
+      more: 'More about Moil 360',
+      headline: 'A week of posts in your voice,',
+      headlineHighlight: 'waiting for your OK.',
+      sub: 'Moil reads your website once to set up your brand: colours, fonts and the way you talk. Then it writes the posts, with topics, captions, hashtags and images, and stages them for you to approve.',
+      points: [
+        { title: 'Brand DNA', desc: 'Set up once from your website. Every post uses your colours, your fonts and your voice.' },
+        { title: 'The week, planned', desc: 'Topics, captions, hashtags and images, laid out day by day. Change any of it before it goes out.' },
+        { title: 'Posts after you approve', desc: 'Connect Instagram and Facebook once. What you approve is scheduled and published for you.' },
+        { title: 'Content library', desc: 'Every image and post Moil made for you, saved in one place to reuse.' },
+      ],
+      cta: 'Start free \u2014 no card',
+      mock: {
+        label: 'Moil 360 this week: posts for Monday to Friday, two approved, two waiting for a look, one scheduled, and a rest day, beside the Brand DNA card.',
+        title: 'This week',
+        sub: 'Each post waits for your OK.',
+        approveAll: 'Approve week',
+        days: [
+          { day: 'Mon', topic: 'Before and after: a kitchen repaint', type: 'Image', status: 'Approved', tone: 'green' },
+          { day: 'Tue', topic: 'Three questions to ask a contractor', type: 'Your photo', status: 'Approved', tone: 'green' },
+          { day: 'Wed', topic: 'Meet the crew', type: 'Image', status: 'Needs a look', tone: 'orange' },
+          { day: 'Thu', topic: 'Spring booking is open', type: 'Image', status: 'Needs a look', tone: 'orange' },
+          { day: 'Fri', topic: 'A customer\u2019s finished porch', type: 'Image', status: 'Scheduled', tone: 'blue' },
+          { day: 'Sat', topic: 'Rest day', type: '', status: '', tone: 'neutral' },
+        ],
+        brandTitle: 'Brand DNA',
+        brandSub: 'Read from your website.',
+        colours: 'Colours',
+        fonts: 'Fonts',
+        fontsValue: 'Inter, Lora',
+        voice: 'Voice',
+        voiceValue: 'Warm, direct, practical',
+      },
+    },
+    planning: {
+      tag: 'Plan and research',
+      more: 'More about business plans',
+      headline: 'Know your market.',
+      headlineHighlight: 'Then write the plan.',
+      sub: 'Ask by voice or text, in English or Spanish. Moil researches your market with sources you can check and turns it into a business plan you can take to a lender.',
+      points: [
+        { title: 'Market research, with sources', desc: 'Market size, competitors and customer profiles, sized from US Census data where it applies.' },
+        { title: 'A plan you can take to a lender', desc: 'A PDF with an executive summary, three years of projections built from your own numbers, and a go-to-market plan.' },
+        { title: 'A coach that keeps you to it', desc: 'Moil turns the plan into next steps and checks in on them, so the plan gets used.' },
+      ],
+      cta: 'Start free \u2014 no card',
+      // The Business plans page as the app draws it (employer-beta,
+      // /employer/business-plan, 2026-12-02). The business is invented.
+      mock: {
+        label: 'Moil business plans: a plan saved as version 2 with its market research, buttons to view the insights and download the plan, and the sections the plan covers.',
+        title: 'Business plans',
+        sub: 'Market research first, then the plan built on it.',
+        create: 'Create plan',
+        researchTitle: 'Market research',
+        researchSub: 'Read the insights before you download.',
+        initials: 'HC',
+        business: 'Hill Country Painting',
+        kind: 'Residential painting, cabinet refinishing',
+        version: 'Version 2',
+        current: 'Current',
+        insights: [
+          { title: 'Market size for residential painting', sub: 'TAM, SAM and SOM for Hays County' },
+          { title: '5 customer profiles', sub: 'Who buys, and what they care about' },
+          { title: 'Competitors and positioning', sub: 'Who is around you, and your edge' },
+          { title: '3-year projections', sub: 'Built from your own numbers' },
+        ],
+        viewInsights: 'View market insights',
+        download: 'Download plan',
+        sectionsTitle: 'In the plan',
+        sectionsSub: 'A PDF, ready for a lender.',
+        sections: ['Executive summary', 'Market and audience', 'Competition', 'Business model', 'Financials and roadmap'],
+      },
+      // An example plan (PlanDocMock): the overview page of a written plan,
+      // with the section names of the app's Market Insights pages. The
+      // business and every figure are invented.
+      example: {
+        caption: 'An example plan for a made-up business. Yours is built from your own research and numbers.',
+        label: 'An example business plan in Moil for a made-up painting company: the overview with the business details, an executive summary, the market size and three years of projections, and a button to download the plan.',
+        business: 'Hill Country Painting',
+        back: 'Business plans',
+        navGroup: 'Market insights',
+        nav: { overview: 'Business overview', model: 'Business model', market: 'Market and audience', competition: 'Competition', financials: 'Financials and roadmap' },
+        title: 'Business overview',
+        sub: 'Hill Country Painting, Buda, Texas',
+        download: 'Download business plan',
+        facts: [
+          { label: 'Industry', value: 'Residential painting' },
+          { label: 'Business stage', value: 'Growing, two crews' },
+          { label: 'Business location', value: 'Buda, Texas' },
+          { label: 'Funding needed', value: '$45,000' },
+        ],
+        summaryTitle: 'Executive summary',
+        summarySub: 'What your lender reads before anything else.',
+        summary: 'Hill Country Painting paints homes and refinishes cabinets across Hays County with two crews. New homes and rentals keep repaint demand growing. The plan asks for $45,000 for a third van and crew, repaid from year two profit.',
+        version: 'Version 2',
+        current: 'Current',
+        marketTitle: 'Market size',
+        marketSub: 'With sources you can check.',
+        market: [
+          { label: 'TAM', value: '$1.9B', note: 'Residential painting in Texas' },
+          { label: 'SAM', value: '$58M', note: 'Hays and Travis counties' },
+          { label: 'SOM', value: '$1.4M', note: 'What three crews can win' },
+        ],
+        projectionsTitle: 'Financial projections',
+        projectionsSub: 'Built from your own numbers.',
+        years: ['Year 1', 'Year 2', 'Year 3'],
+        rows: [
+          { label: 'Revenue', values: ['$410,000', '$520,000', '$640,000'] },
+          { label: 'Expenses', values: ['$352,000', '$431,000', '$516,000'] },
+          { label: 'Profit', values: ['$58,000', '$89,000', '$124,000'] },
+        ],
+      },
+    },
+    builtFor: {
+      tag: 'Built for owners like you',
+      headline: 'Built where small businesses',
+      headlineHighlight: 'actually live.',
+      body: 'Moil is built by a small team in Buda, Texas, alongside local economic development groups and chambers of commerce. It works in English and Spanish, because a lot of US owners run their business in two languages.',
+      points: [
+        {
+          figure: '496,000',
+          label: 'Hispanic-owned employer businesses in the US in 2023, 8.4% of all employer firms, plus 5.3 million Hispanic-owned businesses with no employees.',
+          source: 'US Census Bureau, Annual Business Survey, Nov 2025',
+          href: 'https://www.census.gov/newsroom/press-releases/2025/business-owner-characteristics.html',
+        },
+        {
+          figure: '7%',
+          label: 'of small employers that use AI say they have fully integrated it. 44% have integrated it in part, and about half are still experimenting.',
+          source: 'Federal Reserve Banks, 2026 Small Business Credit Survey',
+          href: 'https://www.fedsmallbusiness.org/2026-report-on-employer-firms',
+        },
+      ],
+      partnersCta: 'See who we work with',
     },
     demoVideo: {
       tag: 'Meet your AI co-founder',
@@ -293,16 +797,16 @@ export const en = {
       headlineHighlight2: 'Never on payroll.',
       quote: 'Running a small business means wearing every hat — CEO, marketer, recruiter, strategist — all at once.',
       quoteEmphasis: 'That ends today.',
-      description: 'Moil is the first AI platform that connects every critical function of a small business into a single intelligent ecosystem. Start a conversation, answer 21 strategic questions, and watch it build your market research, business plan, content strategy and visual assets — all in one place.',
+      description: 'Moil is an AI co-founder that keeps one memory of your business and works across the whole of it: your plan, your marketing, your customers, your invoices, your inbox. Start a conversation and watch it build your market research, business plan, content strategy and visual assets — all in one place.',
       footnote: 'Available in English & Spanish · Encrypted in transit and at rest · No setup fees',
       cardTitle: 'Your AI Co-Founder',
       cardSub: 'Moil Intelligence Platform · Always On',
       cofounder: {
         marketResearch: 'Market Research',
-        marketResearchSub: '16 questions → website analysis → 20–30 pages of real market data',
+        marketResearchSub: 'A short conversation → website analysis → market research with cited sources',
         marketResearchBadge: 'Instant',
         businessPlan: 'Business Plan',
-        businessPlanSub: 'Investor-ready PDF with 5-year projections',
+        businessPlanSub: 'A plan you can take to a lender, with 3-year projections built from your numbers',
         businessPlanBadge: '1 Click',
         content360: 'Moil360',
         content360Sub: '30-day calendar · AI images · AI video',
@@ -340,7 +844,7 @@ export const en = {
         'Instant AI coaching & insights — now',
         pricingCopy.en.marketProTagline,
         'Personalized to YOUR business, always',
-        'Unlimited conversations & revisions',
+        'A co-founder that remembers your business',
         'Integrated: research → plan → content → calendar',
         '24/7 guidance — never goes dark',
         'Ask it for images, flyers, docs — it knows your brand',
@@ -362,23 +866,23 @@ export const en = {
       ctaSecondary: 'See the complete journey',
       marketResearch: {
         title: 'Market Research & Validation',
-        description: 'Answer 16 strategic questions by voice or text — in English or Spanish. Deep market analysis from 8–10 real sources. TAM/SAM/SOM, competitive landscape, customer personas, opportunity scoring.',
-        tag1: '16 Questions',
+        description: 'Answer a few strategic questions by voice or text — in English or Spanish. Market research with cited sources, sized from US Census data where it applies: TAM/SAM/SOM, competitive landscape, customer personas.',
+        tag1: 'Voice or Text',
         tag2: 'Real Sources',
         tag3: 'TAM/SAM/SOM',
       },
       businessPlan: {
         title: 'Investor-Ready Business Plan',
-        description: 'One click generates a polished PDF with executive summary, 5-year financial projections, revenue models, go-to-market strategy, operational roadmap, and funding requirements.',
-        tag1: '5-Year Projections',
+        description: 'One click generates a polished PDF with executive summary, 3-year financial projections built from your own numbers, revenue models, go-to-market strategy, operational roadmap, and funding requirements.',
+        tag1: '3-Year Projections',
         tag2: 'PDF Export',
         tag3: 'Investor-Ready',
       },
       aiCreation: {
         title: 'AI Image & Video Creation',
-        description: 'Custom marketing visuals — not stock photos. Topic-specific AI images that show exactly what your post discusses. AI video auto-assigned to your highest-impact days. No camera, no designer.',
-        tag1: '30 Custom Images',
-        tag2: '5+ Video Days',
+        description: 'Custom marketing visuals — not stock photos. Topic-specific AI images that show exactly what your post discusses. Short AI video on Market Pro. No camera, no designer.',
+        tag1: 'Custom Images',
+        tag2: 'Short Video',
         tag3: 'Brand Aligned',
       },
       content360: {
@@ -403,14 +907,14 @@ export const en = {
     },
     journey: {
       tag: 'Your Complete Journey',
-      headline: 'From 16 Questions to',
+      headline: 'From a Conversation to',
       headlineHighlight1: 'Total Business',
       headlineHighlight2: 'Command.',
       subheadline: 'Everything automated. Every output professional. Every decision grounded in real market data.',
       steps: {
         step1: {
           time: '5–10 Minutes',
-          title: '16 Strategic Questions',
+          title: 'A Short Conversation',
           desc: 'Voice or text. English or Spanish. Your AI co-founder learns your business model, market, competitive gaps, goals, and strengths. The foundation for everything that follows.',
         },
         step2: {
@@ -420,8 +924,8 @@ export const en = {
         },
         step3: {
           time: 'Automated',
-          title: '20–30 Pages Market Research',
-          desc: 'Real-time analysis using your answers and website context. TAM/SAM/SOM, competitors, customer personas, opportunity scoring, and 8–10 authoritative sources.',
+          title: 'Market Research With Sources',
+          desc: 'Real-time analysis using your answers and website context. TAM/SAM/SOM, competitors, customer personas, opportunity scoring, and cited sources.',
         },
         step4: {
           time: 'Moil360',
@@ -451,10 +955,10 @@ export const en = {
       convoResult2Title: '✓ All Systems Active',
       convoResult2Items: [
         '30-day Moil360 calendar: complete',
-        '🖼 30 AI images generated — brand-aligned',
+        '🖼 AI images generated — brand-aligned',
         'Captions written in your voice — English and Spanish',
         'Next month drafts automatically — nothing expires',
-        '📄 Business plan PDF — 5-year projections included',
+        '📄 Business plan PDF — 3-year projections included',
       ],
       journeyCta: 'Start free — no credit card',
       journeyCtaSub: 'Free to start · No credit card required',
@@ -487,7 +991,7 @@ export const en = {
         ['Knows your business next month', 'Remembers everything', 'No business context', 'New brief each campaign'],
         ['English and Spanish', 'End to end', 'Rarely', 'Extra cost'],
         ['Business plan and market research', 'Included', 'Not offered', 'Separate engagement'],
-        ['Schedules and publishes for you', 'Facebook, Instagram, TikTok and YouTube', 'Core strength', 'Fully managed'],
+        ['Schedules and publishes for you', 'Instagram, Facebook and LinkedIn (LinkedIn on Market Pro)', 'Core strength', 'Fully managed'],
         ['Monthly price', '$25–$75', '$4–$29 per channel', '$3,000–$8,000'],
       ],
       honest: 'Where they win: schedulers cover more networks than Moil does — LinkedIn and X among them — add an inbox for replies, and cost a few dollars a channel. If you already know what to post and only need it distributed, that is the tighter buy. Moil is for the month you have not written yet.',
@@ -508,7 +1012,7 @@ export const en = {
         },
         voice: {
           title: 'Voice Input — English & Spanish',
-          desc: 'Answer 16 questions by voice in your preferred language',
+          desc: 'Answer a few questions by voice in your preferred language',
           badge: 'Both',
         },
         content: {
@@ -535,7 +1039,7 @@ export const en = {
       headlineHighlight: '',
       subheadline: pricingCopy.en.heroSub,
       subheadlineEmphasis: '',
-      annualSaving: 'Save up to 25% with annual billing',
+      annualSaving: 'Save 20% with annual billing',
       seeDetailed: 'See Detailed Pricing',
       monthly: 'Monthly',
       annual: 'Annual',
@@ -552,14 +1056,10 @@ export const en = {
         annualPrice: '$240',
         annualOriginalPrice: '$300',
         features: [
-          'Research, plans, and documents',
+          'Research, plans, invoices and quotes',
           pricingCopy.en.professionalFeature,
-          '200 AI-generated images',
-          '200 AI image edits',
           '15 min audio generation',
           'AI Business Coach & Research',
-          'Premium analytics + tracking',
-          'Priority email & phone support',
         ],
       },
       marketPro: {
@@ -568,18 +1068,18 @@ export const en = {
         cta: 'Start Market Pro',
         badge: 'BEST VALUE',
         monthlyPrice: '$75',
-        annualPrice: '$700',
+        annualPrice: '$720',
         annualOriginalPrice: '$900',
         features: [
           pricingCopy.en.marketProFeature,
           'Research, plans, and documents',
-          'Unlimited AI images & edits',
+          'No weekly limit on AI images',
           '30 min audio generation',
           '15 video credits/month',
           'Moil360 Full Access',
-          'Market Pro suite',
+          'A teammate seat: you plus one',
           'AI Coach & deep market research',
-          'Dedicated account support',
+          'LinkedIn publishing',
         ],
       },
       trust: {
@@ -608,7 +1108,7 @@ export const en = {
       items: [
         {
           question: 'What does Moil do for a small business?',
-          answer: 'Moil learns your business once — what you sell, who buys, how you talk — then makes the work you do not have time for. Ask it for market research, a business plan, a flyer, a pitch deck, a week of staff shifts or a month of posts, and it produces the finished thing. It works in English and Spanish.',
+          answer: 'Moil learns your business once — what you sell, who buys, how you talk — then does the work you do not have time for, across the whole business. Ask it for market research, a business plan, a flyer, an invoice, a follow-up to a customer, a job post or a month of posts, and it produces the finished thing, and asks before anything goes out to a customer. It works in English and Spanish.',
         },
         {
           question: 'How much does Moil cost?',
@@ -620,7 +1120,7 @@ export const en = {
         },
         {
           question: 'How is Moil different from Buffer, Later or Hootsuite?',
-          answer: 'Those tools publish content you have already written. Moil writes it, then publishes it too. It researches topics for your market, drafts captions in your voice, generates the images, and posts the ones you approve to your Facebook Page, Instagram, TikTok and YouTube. Where they still win is reach across networks: they publish to LinkedIn and X as well, and they run an inbox for replies.',
+          answer: 'Those tools publish content you have already written. Moil writes it, then publishes it too. It researches topics for your market, drafts captions in your voice, generates the images, and posts the ones you approve to your Facebook Page, Instagram and LinkedIn. Where they still win is reach across networks: they publish to X, TikTok and more, and they run an inbox for replies.',
         },
         {
           question: 'How is Moil different from ChatGPT?',
@@ -628,7 +1128,7 @@ export const en = {
         },
         {
           question: 'Does Moil work in Spanish?',
-          answer: 'Yes, end to end. Onboarding, market research, your plan, the content calendar, captions and coaching all work in English or Spanish, and Moil keeps writing in whichever language you use. Very few small-business marketing tools are genuinely bilingual rather than machine-translated.',
+          answer: 'Yes, end to end. Onboarding, market research, your plan, the content calendar, captions and coaching all work in English or Spanish, and Moil keeps writing in whichever language you use. ',
         },
         {
           question: 'Do I need marketing experience to use Moil?',
@@ -637,7 +1137,7 @@ export const en = {
         {
           question: 'Does Moil post to my accounts for me?',
           answer:
-            'Yes — to Facebook, Instagram, TikTok and YouTube. You connect the accounts once and review what Moil writes; anything you approve gets scheduled and published for you \u2014 image, video or carousel \u2014 and Moil reads reach and engagement back afterwards, so over time it posts at the hour that has actually worked for your business. The unattended month goes to Facebook and Instagram; TikTok and YouTube are networks you pick for a post yourself. LinkedIn and X are not connected yet, so for those you take the finished post and upload it.',
+            'Yes — to Instagram and Facebook, and to LinkedIn on Market Pro. You connect the accounts once and review what Moil writes; anything you approve gets scheduled and published for you \u2014 image, video or carousel. Autopilot stages the week for your review by default, and only posts on its own if you switch that on. TikTok and YouTube connect, but nothing is published there yet because both networks still have to approve us. X is not connected, so for X you take the finished post and upload it.',
         },
         {
           question: 'Can Moil build staff schedules?',
@@ -652,6 +1152,30 @@ export const en = {
           question: 'Can Moil help me hire?',
           answer:
             'Yes, though it is not what Moil leads with. You can post a role and reach the candidates on Moil\u2019s job marketplace. Most owners come to Moil for the work and use hiring occasionally, when they need it.',
+        },
+        {
+          question: 'What can Moil actually run for my business?',
+          answer: 'One workspace, one memory, seven kinds of work: strategy and your plan, marketing and posts, customers and follow-ups, quotes and invoices, your inbox and calendar, job posts and applicants, and your team. You ask in plain words and Moil does the work or tells you what it needs. Some jobs depend on your plan and on the accounts you connect, like your mailbox, calendar or payments.',
+        },
+        {
+          question: 'Will Moil email my customers or post for me without asking?',
+          answer: 'No. Anything that goes out to a customer, like an email, a payment reminder, a post or a job offer, waits for your tap. Deleting records, importing a list and rewriting a section of your plan always show a confirm card first. Moil will never move your money, refund a payment, delete your data, change your password or sign a contract for you. You can stop a run at any time, or pause everything.',
+        },
+        {
+          question: 'Do I have to replace the tools I already use?',
+          answer: 'Not to start. Moil connects to your Outlook or Gmail, your Google or Microsoft calendar, Stripe, Google Drive, Facebook and Instagram. What it adds is one shared memory, so your plan, your customers, your invoices and your posts all know about each other.',
+        },
+        {
+          question: 'Does Moil have a CRM?',
+          answer: 'Yes. Moil keeps your contacts and companies, a deals board from new lead to proposal, a shared inbox that shows who is waiting for a reply, appointments with booking links and calendar sync, and follow-up email sequences. It can also find businesses and people to reach out to. Moil drafts the next email for you, and nothing is sent until you approve it.',
+        },
+        {
+          question: 'Can Moil send invoices and track who owes me?',
+          answer: 'Yes. You can send invoices and quotes, set up recurring billing, record bills and transactions, sync with Stripe, import a bank statement and export reports as CSV. Moil shows what is outstanding and overdue, and drafts payment reminders that wait for your OK. It never moves your money.',
+        },
+        {
+          question: 'Who is Moil not for?',
+          answer: 'If your audience is on X, TikTok or YouTube, Moil can write the post but cannot publish there yet. If you need an engagement inbox or social listening, other tools do that. And Moil is not a website builder. It is built for owners who want the work done and want to approve what goes out.',
         },
       ],
     },
@@ -697,6 +1221,7 @@ export const en = {
       bilingual: 'Bilingual EN/ES',
       businesses: 'Bilingual EN/ES',
     },
+    products: 'Products',
     platform: 'Platform',
     platformLinks: {
       features: 'Features',

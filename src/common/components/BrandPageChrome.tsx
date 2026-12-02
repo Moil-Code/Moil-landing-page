@@ -16,12 +16,9 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
-const MOBILE_ITEMS: NavItem[] = [
-  { label: 'Business Plan', href: '/business' },
-  { label: 'Moil360', href: '/business#pricing' },
-  { label: 'Hiring', href: '/candidate' },
-  ...NAV_ITEMS,
-];
+// The product pages come from BusinessMobileMenu itself (TOOL_PAGES). The old
+// entries here sent "Moil360" to the pricing table.
+const MOBILE_ITEMS: NavItem[] = [...NAV_ITEMS];
 
 /**
  * The brand pages' nav, mobile menu and footer, inside whichever language

@@ -8,6 +8,8 @@ import { appendLangToUrl } from '../utils/appendLangToUrl';
 import { getRegisterUrl } from '../preview/previewClient';
 import { usePathname } from 'next/navigation';
 import { documentLocaleFromPathname, isSpanishPath } from '../../../../src/common/i18n/pathLocale';
+import { TOOL_PAGES, toolHref } from '../productLinks';
+import { TOOL_ICONS } from './toolIcons';
 
 type BusinessMobileMenuProps = {
   open: boolean;
@@ -80,10 +82,11 @@ export function BusinessMobileMenu({
     if (href.includes('/partners')) return spanish ? 'Programas para comunidades empresariales' : 'Programs for business communities';
     if (href.includes('blog.moilapp.com')) return spanish ? 'Ideas prácticas para crecer' : 'Practical ideas for growing';
     if (href.includes('/contact')) return spanish ? 'Habla con el equipo de Moil' : 'Talk with the Moil team';
-    if (href.includes('#capabilities')) return spanish ? 'Explora lo que Moil puede hacer' : 'Explore what Moil can do';
-    if (href.includes('#journey')) return spanish ? 'Mira cómo funciona' : 'See how it works';
+    if (href.includes('#crm')) return spanish ? 'Clientes, negocios y seguimientos' : 'Customers, deals and follow-ups';
+    if (href.includes('#money')) return spanish ? 'Facturas, pagos y gastos' : 'Invoices, payments and bills';
+    if (href.includes('#runs-for-you')) return spanish ? 'Mira cómo funciona' : 'See how it works';
     if (href.includes('#pricing')) return spanish ? 'Compara planes y precios' : 'Compare plans and pricing';
-    if (href.includes('#identity')) return spanish ? 'Conoce qué es Moil' : 'Learn what Moil is';
+    if (href.includes('#what-is-moil')) return spanish ? 'Conoce qué es Moil' : 'Learn what Moil is';
     return spanish ? 'Explora esta sección' : 'Explore this section';
   };
 
@@ -141,6 +144,24 @@ export function BusinessMobileMenu({
       <div className="mob-menu-intro">
         <span>{lang === 'es' ? 'Explorar Moil' : 'Explore Moil'}</span>
         <p>{lang === 'es' ? 'Elige dónde quieres ir.' : 'Choose where you want to go.'}</p>
+      </div>
+      {/* Every product page, on every page that uses this menu (TOOL_PAGES). */}
+      <div className="mob-menu-products">
+        <span className="mob-menu-products__label">{lang === 'es' ? 'Productos' : 'Products'}</span>
+        <div className="mob-menu-products__grid">
+          {TOOL_PAGES.map((tool) => {
+            const Icon = TOOL_ICONS[tool.id];
+            return (
+              <a key={tool.id} href={toolHref(tool.id, lang)} className="mob-tool" onClick={onClose}>
+                <span className="mob-tool__icon" aria-hidden="true"><Icon size={17} /></span>
+                <span className="mob-tool__copy">
+                  <strong>{tool.label[lang]}</strong>
+                  <small>{tool.blurb[lang]}</small>
+                </span>
+              </a>
+            );
+          })}
+        </div>
       </div>
       <div className="mob-menu-links">
         {items.map((item, index) => {

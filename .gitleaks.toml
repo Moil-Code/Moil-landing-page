@@ -12,4 +12,6 @@ description = "exact files only: committed ciphertext and obviously fake fixture
 paths = [
   # IndexNow ownership key: public by design, it is also served as a file under public/ so search engines can verify it.
   '''^scripts/indexnow\.mjs$''',
+  # Static research page (commit 5534145): its QA checklist saves ticks under a browser-storage name held in a variable called KEY, which the generic-api-key rule reads as a key. Not a credential; owner confirmed it fake on 2026-12-02 (PR #30).
+  '''^research/positioning-plan-2026-11-24\.html$''',
 ]

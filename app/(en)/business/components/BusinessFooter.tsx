@@ -8,6 +8,7 @@ import { twinPath } from '../../../../src/common/i18n/localeRoutes';
 import { getLoginUrl, getRegisterUrl } from '../preview/previewClient';
 import { useLanguageContext } from '../../../../src/common/components/I18nProvider';
 import { documentLocaleFromPathname, isSpanishPath } from '../../../../src/common/i18n/pathLocale';
+import { TOOL_PAGES, productHref, toolHref } from '../productLinks';
 
 type BusinessFooterProps = {
   theme: 'dark' | 'light';
@@ -95,11 +96,21 @@ export function BusinessFooter({ theme, onToggleTheme, onLanguageChange, current
 
       {/* Nav columns */}
       <div className="footer-grid">
+        {/* Every product page (TOOL_PAGES), in the visitor's language. */}
+        <div>
+          <div className="footer-col-title">{t.footer.products}</div>
+          <div className="footer-links">
+            {TOOL_PAGES.map((tool) => (
+              <a key={tool.id} href={toolHref(tool.id, lang)}>{tool.label[lang]}</a>
+            ))}
+            <a href={productHref('hiring')}>{lang === 'es' ? 'Contratación' : 'Hiring'}</a>
+          </div>
+        </div>
         <div>
           <div className="footer-col-title">{t.footer.platform}</div>
           <div className="footer-links">
-            <a href="/business#capabilities">{t.footer.platformLinks.features}</a>
-            <a href="/business#journey">{t.footer.platformLinks.howItWorks}</a>
+            <a href="/business#crm">{t.footer.platformLinks.features}</a>
+            <a href="/business#runs-for-you">{t.footer.platformLinks.howItWorks}</a>
             <a href="/business#pricing">{t.footer.platformLinks.pricing}</a>
             <a href="/reviews">Customer reviews</a>
             <a href="/ai-info">AI info</a>

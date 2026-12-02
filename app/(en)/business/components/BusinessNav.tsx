@@ -3,13 +3,14 @@
 import { useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
-import { ChevronDown, Globe, ArrowUpRight } from 'lucide-react';
+import { ChevronDown, Globe, ArrowUpRight, ArrowRight, Briefcase, Sparkles, Tag } from 'lucide-react';
+import { TOOL_ICONS, toolThumb } from './toolIcons';
 import { appendLangToUrl } from '../utils/appendLangToUrl';
 import { usePathname } from 'next/navigation';
 import { twinPath } from '../../../../src/common/i18n/localeRoutes';
 import { getLoginUrl, getRegisterUrl } from '../preview/previewClient';
 import { documentLocaleFromPathname, isSpanishPath } from '../../../../src/common/i18n/pathLocale';
-import { productHref } from '../productLinks';
+import { TOOL_PAGES, productHref, toolHref } from '../productLinks';
 
 export type NavItem = {
   label: string;
@@ -41,41 +42,7 @@ type MegaMenu = {
   cards: MegaMenuCard[];
 };
 
-const MEGA_MENUS: Record<MegaMenuName, MegaMenu> = {
-  products: {
-    eyebrow: 'COMING SOON',
-    title: 'A CRM that keeps your customer relationships moving.',
-    copy: 'Bring leads, follow-ups, and the next best action into the same place you already plan and grow your business.',
-    image: '/navigation/crm-coming-soon.png',
-    imageAlt: 'Concept preview of the upcoming Moil CRM workspace',
-    imagePosition: 'center center',
-    cards: [
-      {
-        eyebrow: 'PLAN WITH CLARITY',
-        title: 'Business Plan',
-        copy: 'Research, financials, and an investor-ready plan built around your business.',
-        href: productHref('businessPlan'),
-        image: 'https://res.cloudinary.com/daudj5isi/image/upload/f_auto,q_auto,w_800/v1783460386/Business_plan_light_vswzyt.png',
-        imageAlt: 'Moil business plan workspace',
-      },
-      {
-        eyebrow: 'STAY CONSISTENT',
-        title: 'Moil360',
-        copy: 'A month of content, written for you, ready to review, publish, and repeat.',
-        href: productHref('moil360'),
-        image: 'https://res.cloudinary.com/daudj5isi/image/upload/f_auto,q_auto,w_800/v1783460801/Moil_360_light_mzwasc.png',
-        imageAlt: 'Moil360 content workspace',
-      },
-      {
-        eyebrow: 'BUILD YOUR TEAM',
-        title: 'Hiring',
-        copy: 'Connect growing businesses with job seekers ready for their next role.',
-        href: productHref('hiring'),
-        image: '/BackgroundEmployerDesktop.png',
-        imageAlt: 'Employer hiring experience',
-      },
-    ],
-  },
+const MEGA_MENUS: Record<Exclude<MegaMenuName, 'products'>, MegaMenu> = {
   work: {
     eyebrow: 'SELECTED WORK',
     title: 'Digital experiences made for businesses with somewhere to go.',
@@ -150,16 +117,167 @@ const MEGA_MENUS: Record<MegaMenuName, MegaMenu> = {
   },
 };
 
-function NavMegaMenu({ name, onClose }: { name: MegaMenuName; onClose: () => void }) {
+/**
+ * The Products menu (2026-12-02; made wide on the owner's ask the same day:
+ * "bigger, wider, more explanatory, with images"). A panel centred under the
+ * bar with one card per product page: its picture (the product's own mock,
+ * light and dark, English and Spanish: toolThumb), what it does, and one thing
+ * to ask Moil there (the verified asks in business.hats.items). Under the
+ * cards, the agent, because every product runs on it and it is what sets Moil
+ * apart. Then Hiring and Pricing.
+ *
+ * TOOL_PAGES (productLinks.js) supplies the list, so the menu, the mobile menu,
+ * both footers and the sitemap list the same pages. The pictures are rendered
+ * only once the visitor reaches for the bar (`primed`), so a page that never
+ * opens the menu never downloads them.
+ */
+const PRODUCTS_MENU = {
+  en: {
+    trigger: 'Products',
+    heading: 'Products',
+    intro: 'One co-founder for the plan, the customers, the money and the marketing.',
+    viewAll: 'Explore Moil',
+    viewAllHref: '/business',
+    hiring: 'Hiring',
+    hiringBlurb: 'Job posts and applicants',
+    pricing: 'Pricing',
+    pricingHref: '/business/pricing',
+    askLabel: 'Ask Moil',
+    tools: {
+      crm: {
+        desc: 'Contacts, deals and bookings, lead search, and follow-ups that stop when they reply.',
+        ask: 'Add Maria as a contact and book her a call on Friday.',
+      },
+      money: {
+        desc: 'Quotes, invoices and bills, payment reminders, and a clear view of who owes you.',
+        ask: 'Who owes me money, and how late are they?',
+      },
+      businessPlan: {
+        desc: 'Market research with sources, three years of projections and a plan your lender can read.',
+        ask: 'Size the market for custom cakes in my county.',
+      },
+      moil360: {
+        desc: 'A month of posts made in your brand and your voice, posted only when you approve.',
+        ask: 'Make a carousel from my own photos.',
+      },
+    },
+    agentTitle: 'Every product runs on one agent.',
+    agentCopy: 'Ask in plain words and Moil does the work. Anything that goes out to people waits for your tap.',
+    agentLink: 'Meet the agent',
+    agentHref: '/business#agent',
+  },
+  es: {
+    trigger: 'Productos',
+    heading: 'Productos',
+    intro: 'Un co-fundador para el plan, los clientes, el dinero y el marketing.',
+    viewAll: 'Explorar Moil',
+    viewAllHref: '/es/business',
+    hiring: 'Contrataci\u00f3n',
+    hiringBlurb: 'Vacantes y candidatos',
+    pricing: 'Precios',
+    pricingHref: '/es/business/pricing',
+    askLabel: 'P\u00eddele a Moil',
+    tools: {
+      crm: {
+        desc: 'Contactos, negocios y citas, b\u00fasqueda de clientes y seguimientos que se detienen cuando responden.',
+        ask: 'Agrega a Mar\u00eda como contacto y ag\u00e9ndale una llamada el viernes.',
+      },
+      money: {
+        desc: 'Cotizaciones, facturas y gastos, recordatorios de pago y una vista clara de qui\u00e9n te debe.',
+        ask: '\u00bfQui\u00e9n me debe dinero y cu\u00e1nto se ha atrasado?',
+      },
+      businessPlan: {
+        desc: 'Investigaci\u00f3n de mercado con fuentes, tres a\u00f1os de proyecciones y un plan que tu banco puede leer.',
+        ask: 'Calcula el tama\u00f1o del mercado de pasteles personalizados en mi condado.',
+      },
+      moil360: {
+        desc: 'Un mes de publicaciones con tu marca y tu voz, que se publican solo cuando las apruebas.',
+        ask: 'Haz un carrusel con mis propias fotos.',
+      },
+    },
+    agentTitle: 'Todos los productos funcionan con un solo agente.',
+    agentCopy: 'P\u00eddelo con tus palabras y Moil hace el trabajo. Lo que sale hacia otras personas espera tu aprobaci\u00f3n.',
+    agentLink: 'Conoce al agente',
+    agentHref: '/es/business#agent',
+  },
+} as const;
+
+function ProductsMegaMenu({ lang, primed, onClose }: { lang: 'en' | 'es'; primed: boolean; onClose: () => void }) {
+  const m = PRODUCTS_MENU[lang];
+  return (
+    <div id="products-mega-menu" className="nav-mega-menu nav-mega-menu--products" aria-label={`${m.heading} menu`}>
+      <div className="nav-mega-header">
+        <div>
+          <span>{m.heading}</span>
+          <p>{m.intro}</p>
+        </div>
+        <a href={m.viewAllHref} onClick={onClose}>{m.viewAll} <ArrowUpRight size={14} aria-hidden="true" /></a>
+      </div>
+      <ul className="nav-products">
+        {TOOL_PAGES.map((tool) => {
+          const Icon = TOOL_ICONS[tool.id];
+          const words = m.tools[tool.id];
+          return (
+            <li key={tool.id}>
+              <a href={toolHref(tool.id, lang)} className="nav-product" onClick={onClose}>
+                <span className="nav-product__shot" aria-hidden="true">
+                  {primed && (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- a small static picture, one per theme */}
+                      <img className="nav-product__img nav-product__img--light" src={toolThumb(tool.id, 'light', lang)} alt="" width={720} height={488} loading="lazy" decoding="async" />
+                      {/* eslint-disable-next-line @next/next/no-img-element -- a small static picture, one per theme */}
+                      <img className="nav-product__img nav-product__img--dark" src={toolThumb(tool.id, 'dark', lang)} alt="" width={720} height={488} loading="lazy" decoding="async" />
+                    </>
+                  )}
+                </span>
+                <span className="nav-product__head">
+                  <span className="nav-product__icon" aria-hidden="true"><Icon size={16} /></span>
+                  <strong>{tool.label[lang]}</strong>
+                  <ArrowRight size={15} aria-hidden="true" className="nav-product__arrow" />
+                </span>
+                <span className="nav-product__desc">{words.desc}</span>
+                <span className="nav-product__ask">
+                  <span className="nav-product__asklabel"><Sparkles size={12} aria-hidden="true" />{m.askLabel}</span>
+                  <span className="nav-product__asktext">{`\u201c${words.ask}\u201d`}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="nav-products__foot">
+        <a href={m.agentHref} className="nav-agent" onClick={onClose}>
+          <span className="nav-agent__icon" aria-hidden="true"><Sparkles size={16} /></span>
+          <span className="nav-agent__copy">
+            <strong>{m.agentTitle}</strong>
+            <span>{m.agentCopy}</span>
+          </span>
+          <span className="nav-agent__link">{m.agentLink} <ArrowRight size={14} aria-hidden="true" /></span>
+        </a>
+        <div className="nav-products__more">
+          <a href={productHref('hiring')} onClick={onClose}>
+            <Briefcase size={15} aria-hidden="true" />
+            <strong>{m.hiring}</strong>
+            <small>{m.hiringBlurb}</small>
+          </a>
+          <a href={m.pricingHref} onClick={onClose}>
+            <Tag size={15} aria-hidden="true" />
+            <strong>{m.pricing}</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NavMegaMenu({ name, onClose }: { name: Exclude<MegaMenuName, 'products'>; onClose: () => void }) {
   const menu = MEGA_MENUS[name];
-  const menuHeading = name === 'products' ? 'Products' : name === 'work' ? 'Selected work' : 'Partnerships';
-  const menuIntro = name === 'products'
-    ? 'Practical tools for planning, marketing, hiring, and what comes next.'
-    : name === 'work'
-      ? 'Websites built to make strong businesses unmistakable.'
-      : 'Programs for organizations helping small businesses thrive.';
-  const viewAllHref = name === 'products' ? '/business' : name === 'work' ? '/work' : '/partners';
-  const viewAllLabel = name === 'products' ? 'Explore Moil' : name === 'work' ? 'View all work' : 'Explore partnerships';
+  const menuHeading = name === 'work' ? 'Selected work' : 'Partnerships';
+  const menuIntro = name === 'work'
+    ? 'Websites built to make strong businesses unmistakable.'
+    : 'Programs for organizations helping small businesses thrive.';
+  const viewAllHref = name === 'work' ? '/work' : '/partners';
+  const viewAllLabel = name === 'work' ? 'View all work' : 'Explore partnerships';
 
   return (
     <div id={`${name}-mega-menu`} className={`nav-mega-menu nav-mega-menu--${name}`} aria-label={`${menuHeading} menu`}>
@@ -192,11 +310,9 @@ function NavMegaMenu({ name, onClose }: { name: MegaMenuName; onClose: () => voi
           <div className="nav-mega-feature-copy">
             <strong>{menu.title}</strong>
             <p>{menu.copy}</p>
-            {name === 'products' ? (
-              <em><i aria-hidden="true" /> CRM is on its way</em>
-            ) : (
-              <a href={menu.href} onClick={onClose}>Explore the story <ArrowUpRight size={14} aria-hidden="true" /></a>
-            )}
+            <a href={menu.href} onClick={onClose}>
+              Explore the story <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
@@ -252,6 +368,8 @@ export function BusinessNav({
   const [lang, setLang] = useState<'en' | 'es'>(currentLang ?? documentLocaleFromPathname(pathname));
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [openMegaMenu, setOpenMegaMenu] = useState<MegaMenuName | null>(null);
+  // True once the visitor reaches for the bar: the Products menu then renders its pictures.
+  const [productsPrimed, setProductsPrimed] = useState(false);
 
   // Initialize from currentLang prop, URL, or localStorage
   useEffect(() => {
@@ -333,11 +451,13 @@ export function BusinessNav({
         )}
       </a>
 
-      <ul className="nav-links">
+      {/* Reaching for the bar loads the Products menu's pictures, a moment before it opens. */}
+      <ul className="nav-links" onMouseEnter={() => setProductsPrimed(true)}>
         <li
           className="nav-menu nav-menu--products"
           onMouseEnter={() => setOpenMegaMenu('products')}
           onMouseLeave={() => setOpenMegaMenu(null)}
+          onFocus={() => setProductsPrimed(true)}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenMegaMenu(null);
           }}
@@ -352,9 +472,9 @@ export function BusinessNav({
               if (event.key === 'Escape') setOpenMegaMenu(null);
             }}
           >
-            Products <ChevronDown size={14} aria-hidden="true" />
+            {PRODUCTS_MENU[lang].trigger} <ChevronDown size={14} aria-hidden="true" />
           </button>
-          <NavMegaMenu name="products" onClose={() => setOpenMegaMenu(null)} />
+          <ProductsMegaMenu lang={lang} primed={productsPrimed} onClose={() => setOpenMegaMenu(null)} />
         </li>
         {items.map((item) => {
           const menuName = item.label === 'Work' ? 'work' : item.label === 'Partners' ? 'partners' : null;

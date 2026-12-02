@@ -16,11 +16,11 @@ describe('pricing sections v2', () => {
   const css = read('app/(en)/business/business.css');
   const v2 = css.slice(css.indexOf('Pricing system v2: editorial index'));
 
-  it('turns the glance section into three intentional modules without a six-column ghost grid', () => {
-    assert.match(page, /className="pricing-glance"/);
-    assert.match(page, /pricing-glance__metrics/);
-    assert.match(v2, /\.pricing-glance \.pricing-glance__metrics\s*\{[^}]*grid-template-columns:\s*repeat\(3,/s);
-    assert.doesNotMatch(v2, /\.pricing-glance \.pricing-glance__metrics\s*\{[^}]*repeat\(6,/s);
+  it('shows prices once: the glance strip was cut and the pricing section carries them', () => {
+    // Redesign step 4 (2026-12-02): "Pricing at a glance" repeated the pricing
+    // section a few screens later. Plan: docs/LANDING_DASHBOARD_REDESIGN_STRATEGY.md.
+    assert.doesNotMatch(page, /className="pricing-glance"/);
+    assert.match(page, /<BusinessPricingSection \/>/);
   });
 
   it('shares one comparison workspace while the pricing page declares its detailed context', () => {
@@ -42,7 +42,6 @@ describe('pricing sections v2', () => {
     assert.match(v2, /--pricing-accent:\s*#FF6633/);
     assert.match(v2, /\.pricing-billing-toggle button\.is-active\s*\{[^}]*color:\s*#FFFFFF[^}]*background:\s*var\(--pricing-accent\)/s);
     assert.match(v2, /\.pricing-section-v2 \.pbtn-pri\s*\{[^}]*color:\s*#FFFFFF[^}]*background:\s*var\(--pricing-accent\)/s);
-    assert.match(v2, /\.pricing-glance \.pricing-glance__metric\.is-featured\s*\{[^}]*color:\s*#FFFFFF[^}]*background:\s*var\(--pricing-accent\)/s);
   });
 
   it('keeps signup attribution and language-aware register URLs', () => {

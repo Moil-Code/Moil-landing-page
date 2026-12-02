@@ -4,6 +4,7 @@ import { LOCALE_TWINS } from '../src/common/i18n/localeRoutes'
 import pageDates from '../src/common/seo/pageDates.json'
 import { ES_PAGES } from '../src/common/es/esPages'
 import { ES_TWIN_PAGES } from '../src/common/es/esTwinPages'
+import { TOOL_PAGES } from './(en)/business/productLinks'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = baseURL1
@@ -79,6 +80,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: alternatesFor('/business'),
     },
+    // One page per product (TOOL_PAGES). The Spanish twins join through
+    // `reviewedTwins` above, and their hreflang here, once reviewed.
+    ...TOOL_PAGES.map((tool) => ({
+      url: `${baseUrl}${tool.en}`,
+      lastModified: dateFor(tool.en),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+      ...esTwinAlternatesFor(tool.en),
+    })),
     {
       url: `${baseUrl}/business/pricing`,
       lastModified: dateFor('/business/pricing'),
