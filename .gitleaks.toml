@@ -1,7 +1,10 @@
 # Secret scanning (audit N30-02-SEC09 / N30-02-PLAN22, owner decision 2026-11-30).
 # Extends the default gitleaks ruleset. Allowlists EXACT FILES only, each with a
 # reason. Never add a directory, a rule or a value pattern to silence a real
-# finding: rotate the secret instead. The old Google API key in src/candidate/components/search.tsx is NOT allowlisted: revoke it.
+# finding: rotate the secret instead. A revoked secret that stays in history is
+# skipped by its exact finding (commit, file, rule, line) in .gitleaksignore, never by
+# allowlisting its file: the old Google API key in src/candidate/components/search.tsx
+# (revoked, owner, 2026-12-03) is skipped that way and the file is still scanned.
 title = "moil-landing-page gitleaks"
 
 [extend]
