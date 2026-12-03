@@ -1,0 +1,9 @@
+# Findings gitleaks skips, one exact finding per line: commit:file:rule:line (full commit SHA).
+# Only for a secret that is REVOKED and still sits in history, which is never rewritten.
+# Each entry has a reason comment directly above it. The file itself is still scanned in
+# every other commit, so a new secret in it still fails. Never add a three-part
+# (file:rule:line) entry, which would skip that line in every commit.
+# Pinned by evals/secretScan.test.js. Record: docs/security/secret-scan-2026-11-30.md.
+
+# Google API key committed 2025-10-10 and removed from the code 2025-10-13 (cabd10f). The owner confirmed it revoked at Google on 2026-12-03.
+f232fb4542d939b222058283f2c68821d7c5ac33:src/candidate/components/search.tsx:gcp-api-key:128

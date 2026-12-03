@@ -59,3 +59,28 @@ test("every allowlist entry is one exact, anchored file and has a reason comment
     assert.match(lines[j] || "", /^\s*#/, `no reason comment above: ${pattern}`);
   }
 });
+
+// A revoked secret stays in history (never rewritten), so the full-history scan
+// would fail on it forever. .gitleaksignore skips that ONE finding by its full
+// fingerprint, so the file it sits in is still scanned in every other commit.
+test(".gitleaksignore skips exact findings only (commit:file:rule:line), each with a reason", () => {
+  const file = path.join(ROOT, ".gitleaksignore");
+  assert.ok(fs.existsSync(file), ".gitleaksignore is missing");
+  assert.doesNotMatch(WORKFLOW, /--gitleaks-ignore-path/, "the scan reads .gitleaksignore from the repo root");
+  const lines = fs.readFileSync(file, "utf8").split("\n");
+  const isEntry = (l) => l.trim() !== "" && !l.trim().startsWith("#");
+  const entries = [];
+  lines.forEach((line, i) => {
+    if (isEntry(line)) entries.push({ entry: line.trim(), i });
+  });
+  for (const { entry, i } of entries) {
+    assert.match(
+      entry,
+      /^[0-9a-f]{40}:[^:\s]+:[a-z0-9-]+:[1-9]\d*$/,
+      `not one exact finding (full commit SHA:file:rule:line): ${entry}`,
+    );
+    let j = i - 1;
+    while (j >= 0 && isEntry(lines[j])) j--;
+    assert.match(lines[j] || "", /^\s*#\s*\S/, `no reason comment above: ${entry}`);
+  }
+});
