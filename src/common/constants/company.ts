@@ -11,7 +11,7 @@ export const COMPANY_NAME = "Moil Enterprise Inc.";
 export const COMPANY_ADDRESS = "Buda, TX, USA";
 export const CONTACT_EMAIL = "cs@moilapp.com";
 
-// One date for the September 2026 legal refresh. Each page reads it so the
-// "Last updated" line and the changelog cannot drift apart.
-export const LEGAL_LAST_UPDATED = "September 1, 2026";
-export const LEGAL_LAST_UPDATED_ES = "1 de septiembre de 2026";
+// "Last updated" date shown on every legal page. Bumped on December 4, 2026
+// when DeepSeek and Alibaba Cloud (Qwen) were removed as AI providers.
+export const LEGAL_LAST_UPDATED = "December 4, 2026";
+export const LEGAL_LAST_UPDATED_ES = "4 de diciembre de 2026";
