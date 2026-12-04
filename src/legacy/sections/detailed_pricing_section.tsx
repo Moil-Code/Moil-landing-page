@@ -9,7 +9,7 @@ export default function DetailedPricinSection({ refQuery, lgQuery, allShow }: an
       plan: "PROFESSIONAL",
       price: {
         monthly: 25,
-        annually: 240
+        annually: 275
       },
       originalPrice: {
         monthly: 25,
@@ -26,7 +26,7 @@ export default function DetailedPricinSection({ refQuery, lgQuery, allShow }: an
       plan: "MARKET PRO",
       price: {
         monthly: 75,
-        annually: 720
+        annually: 825
       },
       originalPrice: {
         monthly: 75,
@@ -105,7 +105,7 @@ export default function DetailedPricinSection({ refQuery, lgQuery, allShow }: an
         plan: "PROFESSIONAL",
         price: {
           monthly: 25,
-          annually: 240
+          annually: 275
         },
         originalPrice: {
           monthly: 25,
@@ -141,7 +141,7 @@ export default function DetailedPricinSection({ refQuery, lgQuery, allShow }: an
         plan: "MARKET PRO",
         price: {
           monthly: 75,
-          annually: 720
+          annually: 825
         },
         originalPrice: {
           monthly: 75,

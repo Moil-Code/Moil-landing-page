@@ -1039,7 +1039,7 @@ export const en = {
       headlineHighlight: '',
       subheadline: pricingCopy.en.heroSub,
       subheadlineEmphasis: '',
-      annualSaving: 'Save 20% with annual billing',
+      annualSaving: 'Save 8% with annual billing',
       seeDetailed: 'See Detailed Pricing',
       monthly: 'Monthly',
       annual: 'Annual',
@@ -1053,7 +1053,7 @@ export const en = {
         tagline: pricingCopy.en.professionalTagline,
         cta: 'Get Started',
         monthlyPrice: '$25',
-        annualPrice: '$240',
+        annualPrice: '$275',
         annualOriginalPrice: '$300',
         features: [
           'Research, plans, invoices and quotes',
@@ -1068,7 +1068,7 @@ export const en = {
         cta: 'Start Market Pro',
         badge: 'BEST VALUE',
         monthlyPrice: '$75',
-        annualPrice: '$720',
+        annualPrice: '$825',
         annualOriginalPrice: '$900',
         features: [
           pricingCopy.en.marketProFeature,
