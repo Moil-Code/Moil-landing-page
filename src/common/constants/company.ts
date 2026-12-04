@@ -12,6 +12,6 @@ export const COMPANY_ADDRESS = "Buda, TX, USA";
 export const CONTACT_EMAIL = "cs@moilapp.com";
 
 // "Last updated" date shown on every legal page. Bumped on December 4, 2026
-// when DeepSeek and Alibaba Cloud (Qwen) were removed as AI providers.
+// when the Privacy Policy and Subprocessors list were updated for current AI providers.
 export const LEGAL_LAST_UPDATED = "December 4, 2026";
 export const LEGAL_LAST_UPDATED_ES = "4 de diciembre de 2026";
