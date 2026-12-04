@@ -226,7 +226,8 @@ export default function TermsPage() {
   return (
     <LegalPage title="Moil Terms and Conditions" lastUpdated={lastUpdated} page="terms" sections={terms}>
       <p className="text-sm text-[var(--text2)]">
-        Changelog — {lastUpdated}: added Automated Actions and Standing Instructions (Section 14) and Beta Features
+        Changelog — {lastUpdated}: no change to these Terms; the Privacy Policy and Subprocessors list
+        were updated to reflect the AI providers we currently use. September 1, 2026: added Automated Actions and Standing Instructions (Section 14) and Beta Features
         (Section 15); expanded the professional-advice disclaimer (Section 8), the content license and no-training
         commitment (Section 10), and the job-marketplace rules (Section 12); added the job-seeker age rule (Section 2);
         30 days&apos; email notice for price increases (Section 5) and material changes (Section 25); added liability
