@@ -34,9 +34,8 @@ const AI: Row[] = [
   { name: "Google (Gemini, Cloud, Search grounding)", purpose: "Text, image and video generation; text-to-speech; embeddings; live web grounding", hq: "United States" },
   { name: "OpenAI", purpose: "Text and image generation; text-to-speech; audio transcription; embeddings", hq: "United States" },
   { name: "xAI (Grok)", purpose: "Text and image generation; live web search", hq: "United States" },
+  { name: "Anthropic (Claude)", purpose: "Text generation for coaching, documents and content, and the backup when another text provider is unavailable", hq: "United States" },
   { name: "ElevenLabs", purpose: "Voice narration and the realtime voice coach", hq: "United States / United Kingdom" },
-  { name: "DeepSeek", purpose: "Reasoning-tier text generation for in-depth coaching answers", hq: "China" },
-  { name: "Alibaba Cloud (Qwen / DashScope)", purpose: "Text, image and video generation; voice synthesis", hq: "China" },
   { name: "BytePlus (Seedance)", purpose: "Image-to-video generation when you choose that engine", hq: "Singapore (ByteDance group)" },
 ];
 
@@ -97,8 +96,8 @@ export default function SubprocessorsPage() {
           processed by more than one provider. We send the request and only the business context
           needed to answer it, such as your business name, industry, and saved brand details.
           {"\n\n"}
-          <strong>DeepSeek and Alibaba Cloud are headquartered in China</strong>, and BytePlus is
-          part of the ByteDance group. If you need your account restricted to providers
+          <strong>BytePlus is part of the ByteDance group</strong>, and is used only for
+          image-to-video when you choose that engine. If you need your account restricted to providers
           headquartered in the United States, email {CONTACT_EMAIL} before uploading content you
           would not want processed outside the US.
           {"\n\n"}
