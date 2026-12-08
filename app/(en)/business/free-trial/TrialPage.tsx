@@ -163,12 +163,12 @@ function TrialPageBody({ copy, serverNow }: { copy: TrialCopy; serverNow: number
 
   // The /business/pricing menu: back to the main page's sections, plus the blog.
   const navItems: NavItem[] = [
-    { label: t.business.nav.features, href: '/business#capabilities' },
-    { label: t.business.nav.howItWorks, href: '/business#journey' },
+    { label: t.business.nav.features, href: '/business#crm' },
+    { label: t.business.nav.howItWorks, href: '/business#runs-for-you' },
     { label: t.business.nav.pricing, href: '/business/pricing' },
     { label: t.common.blog, href: 'https://blog.moilapp.com', external: true },
   ];
-  const mobileItems: NavItem[] = [{ label: t.common.whatIsMoil, href: '/business#identity' }, ...navItems];
+  const mobileItems: NavItem[] = [{ label: t.common.whatIsMoil, href: '/business#what-is-moil' }, ...navItems];
 
   const [adParams, setAdParams] = useState<AdParams>({});
   const [reviewMode, setReviewMode] = useState(false);

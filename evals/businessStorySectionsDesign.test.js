@@ -14,18 +14,20 @@ describe('business story sections editorial system', () => {
   const css = read('app/(en)/business/business.css');
   const v2 = css.slice(css.indexOf('BUSINESS STORY SYSTEM'));
 
-  it('connects all four requested sections to one shared design system', () => {
-    assert.match(page, /id="identity" className="business-system-section identity-v2(?:\s[^"]*)?"/);
-    assert.match(page, /id="capabilities" className="business-system-section capabilities-v2/);
-    assert.match(page, /id="journey" className="business-system-section journey-v2/);
+  // Redesign step 4 (2026-12-02, docs/LANDING_DASHBOARD_REDESIGN_STRATEGY.md):
+  // Identity, Capabilities and Journey were cut. The brain, Moil 360 and plan &
+  // research sections (evals/productSections.test.js) carry their content now.
+  // Bilingual and the comparison keep this system.
+  it('keeps the story system on bilingual and the comparison, and the cut sections stay cut', () => {
     assert.match(page, /id="bilingual" className="section-wrap business-system-section bilingual-v2"/);
-    assert.equal((page.match(/business-section-header__rail/g) || []).length, 5);
+    assert.match(page, /id="problem" className="business-system-section value-v2/);
+    for (const id of ['identity', 'capabilities', 'journey']) {
+      assert.doesNotMatch(page, new RegExp(`id="${id}"`), `#${id} was cut in the redesign`);
+    }
+    assert.equal((page.match(/business-section-header__rail/g) || []).length, 2);
   });
 
-  it('uses section-specific structures instead of repeating a generic card grid', () => {
-    assert.match(page, /identity-v2__workbench/);
-    assert.match(page, /capability-registry__index/);
-    assert.match(page, /<ol className="journey-steps">/);
+  it('uses a section-specific structure, not a generic card grid', () => {
     assert.match(page, /bilingual-v2__lab/);
   });
 
@@ -39,22 +41,10 @@ describe('business story sections editorial system', () => {
     assert.match(v2, /\.bilingual-v2 \.bislider__handle\s*\{[^}]*color:\s*#FFFFFF;[^}]*background:\s*var\(--business-accent\)/s);
   });
 
-  it('keeps semantic regions, ordered process steps, and accessible decorative icons', () => {
+  it('keeps semantic regions and translated, language-aware content', () => {
     assert.match(page, /<header className="business-section-header/);
-    assert.match(page, /<article[^>]*className="capability-registry__feature/);
-    assert.match(page, /<aside className="journey-v2__visual/);
-    assert.match(page, /<ol className="journey-steps">/);
-    assert.match(page, /aria-hidden="true">\{IconMap\.arrowRight\}/);
-  });
-
-  it('preserves translated content and language-aware signup destinations', () => {
-    assert.match(page, /t\.business\.identity\.tag/);
-    assert.match(page, /t\.business\.capabilities\.tag/);
-    assert.match(page, /t\.business\.journey\.tag/);
     assert.match(page, /t\.business\.bilingualSection\.tag/);
     assert.match(page, /appendLangToUrl\(getRegisterUrl\(\), currentLang\)/);
-    assert.match(page, /data-signup-cta="content360"/);
-    assert.match(page, /data-signup-cta="journey"/);
   });
 
   it('provides tablet and small-screen compositions without horizontal ghost columns', () => {

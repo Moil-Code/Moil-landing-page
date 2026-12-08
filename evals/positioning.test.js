@@ -262,9 +262,12 @@ describe('bilingual parity', () => {
 		assert.doesNotMatch(layout, /"@type":\s*"FAQPage"/);
 	});
 
-	it('serves stat labels from translations', () => {
+	it('has no hand-typed price strip: prices live in the pricing section only', () => {
+		// The "pricing at a glance" strip (#stats) was cut in the 2026-12-02
+		// redesign (step 4) because it repeated the pricing section. If a price
+		// strip comes back it must read translations, never literals.
 		const page = read('app/(en)/business/BusinessPageContent.tsx');
-		assert.match(page, /t\.business\.statsSection\.stats\.professional/);
+		assert.doesNotMatch(page, /id="stats"/);
 		assert.doesNotMatch(page, /label: 'Professional \/ month'/);
 	});
 });
@@ -413,11 +416,15 @@ describe('answer-engine surfaces', () => {
 		// pages — that item lived in this list until 20 Aug 2026 and was never real.
 		const en = read('src/common/translations/en.ts');
 		const business = en.slice(en.indexOf('\n  business: {'));
-		const made = business.slice(business.indexOf('    made: {'), business.indexOf('    tiers: {'));
-		const items = (made.match(/^        '/gm) || []).length;
-		assert.ok(items >= 6, `want at least 6 concrete deliverables, found ${items}`);
-		for (const word of ['plan', 'market', 'deck', 'flyer']) {
-			assert.ok(made.toLowerCase().includes(word), `breadth list never mentions "${word}"`);
+		// Since 2026-11-30 the breadth lives in business.hats (the seven jobs); the
+		// separate "finished work" list was removed so the page says it once.
+		const start = business.indexOf('    hats: {');
+		assert.ok(start > 0, 'missing business.hats');
+		const hats = business.slice(start, business.indexOf('    runs: {'));
+		const jobs = (hats.match(/^          name: '/gm) || []).length;
+		assert.ok(jobs >= 6, `want at least 6 concrete jobs, found ${jobs}`);
+		for (const word of ['plan', 'market', 'invoice', 'post', 'inbox']) {
+			assert.ok(hats.toLowerCase().includes(word), `the jobs never mention "${word}"`);
 		}
 	});
 

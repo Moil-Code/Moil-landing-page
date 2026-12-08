@@ -1,15 +1,22 @@
 'use client';
 
 import Image from 'next/image';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 
 interface BilingualSliderProps {
   /** Left / "before" capture (revealed on the left of the divider). */
-  beforeSrc: string;
+  beforeSrc?: string;
   /** Right / "after" capture (the base layer, revealed on the right). */
-  afterSrc: string;
-  beforeAlt: string;
-  afterAlt: string;
+  afterSrc?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  /**
+   * Markup instead of captures (redesign step 3): the same mock product screen
+   * in each language. When both are given, the images are not used. Each node
+   * carries its own accessible name (MockWindow's role="img" label).
+   */
+  before?: ReactNode;
+  after?: ReactNode;
   /** Corner chips, e.g. "EN" / "ES". */
   beforeLabel: string;
   afterLabel: string;
@@ -32,6 +39,8 @@ export function BilingualSlider({
   afterSrc,
   beforeAlt,
   afterAlt,
+  before,
+  after,
   beforeLabel,
   afterLabel,
   width,
@@ -41,6 +50,7 @@ export function BilingualSlider({
   const frameRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const [pos, setPos] = useState(50);
+  const markup = before !== undefined && after !== undefined;
 
   const setFromClientX = useCallback((clientX: number) => {
     const el = frameRef.current;
@@ -86,37 +96,42 @@ export function BilingualSlider({
       <div
         ref={frameRef}
         className="bislider"
-        style={{ aspectRatio: `${width} / ${height}` }}
+        // Markup sizes itself: the base layer stays in flow and sets the height.
+        style={markup ? undefined : { aspectRatio: `${width} / ${height}` }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={stopDrag}
         onPointerCancel={stopDrag}
       >
         {/* Base layer — "after" (Spanish) */}
-        <div className="bislider__layer">
-          <Image
-            src={afterSrc}
-            alt={afterAlt}
-            fill
-            sizes="(max-width: 900px) 100vw, 600px"
-            className="bislider__img"
-            draggable={false}
-          />
+        <div className={markup ? 'bislider__layer bislider__layer--markup' : 'bislider__layer'}>
+          {markup ? after : (
+            <Image
+              src={afterSrc ?? ''}
+              alt={afterAlt ?? ''}
+              fill
+              sizes="(max-width: 900px) 100vw, 600px"
+              className="bislider__img"
+              draggable={false}
+            />
+          )}
         </div>
 
         {/* Top layer — "before" (English), clipped to the left of the divider */}
         <div
-          className="bislider__layer bislider__layer--top"
+          className={markup ? 'bislider__layer bislider__layer--top bislider__layer--markup' : 'bislider__layer bislider__layer--top'}
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
         >
-          <Image
-            src={beforeSrc}
-            alt={beforeAlt}
-            fill
-            sizes="(max-width: 900px) 100vw, 600px"
-            className="bislider__img"
-            draggable={false}
-          />
+          {markup ? before : (
+            <Image
+              src={beforeSrc ?? ''}
+              alt={beforeAlt ?? ''}
+              fill
+              sizes="(max-width: 900px) 100vw, 600px"
+              className="bislider__img"
+              draggable={false}
+            />
+          )}
         </div>
 
         <span className="bislider__chip bislider__chip--l" style={{ opacity: pos > 14 ? 1 : 0 }}>

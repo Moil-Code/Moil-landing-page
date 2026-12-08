@@ -36,10 +36,10 @@ describe('reference testimonial carousel and finished work', () => {
     assert.match(reduced, /overflow-x: auto/);
     assert.match(reduced, /\.review-carousel__clone, \.review-carousel__pause \{ display: none;/);
   });
-  it('keeps all finished-work translations and adds a language-aware CTA', () => {
-    assert.match(page, /t\.business\.made\.items\.map/);
-    assert.match(page, /t\.business\.made\.footnote/);
-    assert.match(page, /className="made__cta" data-signup-cta="finished-work"/);
-    assert.match(css, /\.made-v3 \.made__list, \.made-v3 \.made__list--jobs \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  it('the finished-work list is gone; its CTA style lives on in the positioning sections', () => {
+    // Removed 2026-11-30 (owner call): "One place. Seven jobs" carries the breadth.
+    assert.doesNotMatch(page, /t\.business\.made\./);
+    assert.doesNotMatch(page, /data-signup-cta="finished-work"/);
+    assert.match(css, /\.made__cta \{/);
   });
 });

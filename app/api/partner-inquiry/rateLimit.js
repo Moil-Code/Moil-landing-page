@@ -19,6 +19,8 @@
  * ever scaled, move this to Redis.
  */
 
+const net = require('node:net');
+
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_REQUESTS = 4;
 const MAX_KEYS = 10000;
@@ -28,10 +30,21 @@ function trustedHops(env = process.env) {
 	return Number.isInteger(n) && n >= 1 && n <= 5 ? n : 1;
 }
 
-/** @param {{ get(name: string): string | null }} headers */
+/**
+ * The visitor's address. X-Real-IP is only as trustworthy as the proxy that
+ * sets it: nginx overwrites it with $remote_addr, but a request that reaches
+ * the app without passing nginx carries whatever the client typed. So it must
+ * be a real IP literal (never an arbitrary string used as a key), and
+ * LANDING_TRUST_REAL_IP=false ignores it for the hop-counted X-Forwarded-For
+ * entry the proxy appended. Default behaviour is unchanged.
+ *
+ * @param {{ get(name: string): string | null }} headers
+ */
 function clientIp(headers, env = process.env) {
-	const real = (headers.get('x-real-ip') || '').trim();
-	if (real) return real;
+	if (env.LANDING_TRUST_REAL_IP !== 'false') {
+		const real = (headers.get('x-real-ip') || '').trim();
+		if (real && net.isIP(real)) return real;
+	}
 	const xff = headers.get('x-forwarded-for');
 	if (xff) {
 		const parts = xff.split(',').map((p) => p.trim()).filter(Boolean);

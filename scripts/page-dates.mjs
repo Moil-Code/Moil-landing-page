@@ -48,7 +48,9 @@ function git(...argv) {
 // a date, so a route missing here fails the build rather than reading "today".
 // The free-trial ad landing pages are noindex and out of the sitemap until
 // launch (app/business/free-trial/trialContent.ts, TRIAL_CONFIG.indexable).
-const EXCLUDED = new Set(['/legacy', '/login', '/register', '/business/free-trial', '/es/business/prueba-gratis']);
+// /business/ui-kit is the redesign's dev-only workbench: it 404s in every
+// production build (app/(en)/business/ui-kit/page.tsx), so it is never a route.
+const EXCLUDED = new Set(['/legacy', '/login', '/register', '/business/free-trial', '/es/business/prueba-gratis', '/business/ui-kit']);
 const DIR_OF = new Map();
 function routes() {
   const out = [];

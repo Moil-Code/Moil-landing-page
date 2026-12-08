@@ -1,0 +1,20 @@
+# Secret scanning (audit N30-02-SEC09 / N30-02-PLAN22, owner decision 2026-11-30).
+# Extends the default gitleaks ruleset. Allowlists EXACT FILES only, each with a
+# reason. Never add a directory, a rule or a value pattern to silence a real
+# finding: rotate the secret instead. A revoked secret that stays in history is
+# skipped by its exact finding (commit, file, rule, line) in .gitleaksignore, never by
+# allowlisting its file: the old Google API key in src/candidate/components/search.tsx
+# (revoked, owner, 2026-12-03) is skipped that way and the file is still scanned.
+title = "moil-landing-page gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "exact files only: committed ciphertext and obviously fake fixtures"
+paths = [
+  # IndexNow ownership key: public by design, it is also served as a file under public/ so search engines can verify it.
+  '''^scripts/indexnow\.mjs$''',
+  # Static research page (commit 5534145): its QA checklist saves ticks under a browser-storage name held in a variable called KEY, which the generic-api-key rule reads as a key. Not a credential; owner confirmed it fake on 2026-12-02 (PR #30).
+  '''^research/positioning-plan-2026-11-24\.html$''',
+]

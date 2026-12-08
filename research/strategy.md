@@ -1,3 +1,5 @@
+> **SUPERSEDED IN PART (2026-11-24).** This June 2026 sprint doc tells the site to publish "500+ businesses" and "4.8★". Later decisions and gates forbid both (no invented counts, no star rating, FTC testimonials rule). Do not reintroduce them. Current positioning, evidence and open decisions: `research/positioning-plan-2026-11-24.html`.
+
 # Moil /business — Surgical Conversion Sprint
 **Locked strategy doc · 2026-06-09**
 

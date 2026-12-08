@@ -21,6 +21,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SOCIAL_PROFILES } from '../seo/sameAs';
+import { TOOL_PAGES } from '../../../app/(en)/business/productLinks';
 
 // One list with the JSON-LD sameAs arrays: src/common/seo/sameAs.ts.
 const SOCIAL_LINKS = SOCIAL_PROFILES;
@@ -31,6 +32,8 @@ const NAV_LINKS: readonly NavLink[] = [
   { label: 'Business', href: '/business' },
   { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/business/pricing' },
+  // The product pages (TOOL_PAGES in app/(en)/business/productLinks.js).
+  ...TOOL_PAGES.map((tool) => ({ label: `Moil ${tool.label.en}`, href: tool.en })),
   { label: 'Español', href: '/es/business' },
   { label: 'Help', href: '/help' },
   { label: 'Candidates', href: '/candidate' },
@@ -70,7 +73,7 @@ const LEGAL_LINKS: readonly NavLink[] = [
 ];
 
 // Section routes that ship their own footer — hide the global one there.
-const OWN_FOOTER_PREFIXES = ['/business', '/es', '/help', '/candidate', '/compare', '/about', '/ai-info', '/reviews', '/work', '/partners', '/team', '/contact', '/privacy', '/terms', '/cookies', '/privacy-choices', '/dpa', '/subprocessors', '/dmca', '/accessibility'];
+const OWN_FOOTER_PREFIXES = ['/business', '/products', '/es', '/help', '/candidate', '/compare', '/about', '/ai-info', '/reviews', '/work', '/partners', '/team', '/contact', '/privacy', '/terms', '/cookies', '/privacy-choices', '/dpa', '/subprocessors', '/dmca', '/accessibility'];
 
 export function SiteFooter() {
   const pathname = usePathname() || '/';

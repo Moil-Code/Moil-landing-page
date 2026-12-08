@@ -1,0 +1,2127 @@
+/* ===================================================
+   PRODUCT MOCKS + DASHBOARD LAYOUT for /business
+   ===================================================
+   Two jobs, two sources (owner, 2026-12-02):
+   - The product pictures (`.vx-window` and everything inside it) copy the LIVE
+     MOIL APP: Inter, black text, 4px corners, a #F9F9F9 sidebar whose current
+     item is orange on #FFF3EF, black-outlined buttons with a purple primary,
+     purple underlined tabs and purple charts, and the top bar with the Moil
+     logo, PRO and an orange breadcrumb.
+   - The page around them borrows LAYOUT PATTERNS from the Venture kit in Figma
+     (flat cards, 1px rules, small corners, sentence-case headlines, pill
+     labels, plain buttons). Never its colours or fonts: the page keeps Moil's
+     orange, purple and purple-tinted surfaces (business.css tokens).
+
+   Rules for this file:
+   - Every class starts with `vx-`, so nothing here can restyle an existing
+     section, except the RESTYLE block at the end, scoped to `.vx-page`.
+   - Never style an element by name (see evals/sharedStylesheetLandmarks.test.js).
+   - Light and dark both come from html[data-theme], like the rest of the site.
+   - The page's call to action stays orange (--vx-action, #FF6633, white bold
+     text; DESIGN.md). Inside a mock, the primary button is the app's purple.
+*/
+
+:root,
+[data-theme="light"] {
+  --vx-bg: #FFFFFF;
+  --vx-bg-2: #F9F9F9;
+  --vx-bg-3: #F2F2F2;
+  --vx-border: #E4E4E4;
+  --vx-border-strong: #CFCFCF;
+  --vx-text: #000000;
+  --vx-text-2: #6A6A6A;
+  --vx-text-3: #A3A3A3; /* decoration only: placeholders, axis ticks */
+  --vx-nav: #727272;    /* sidebar items */
+  --vx-ink: #000000;    /* outline buttons, like the app */
+  --vx-bar: #5843BD;    /* chart bars are the app's purple */
+  --vx-brand: #5843BD;
+  --vx-brand-soft: #EFEDFA;
+  --vx-active: #FF6633;    /* the sidebar's current item */
+  --vx-active-bg: #FFF3EF;
+  --vx-on-brand: #FFFFFF;
+  --vx-action: #FF6633;
+  --vx-action-hover: #FF7A40;
+
+  --vx-tag-orange: #8F5410;  --vx-tag-orange-bg: #FBF4EC;
+  --vx-tag-blue: #2B55CC;    --vx-tag-blue-bg: #EDF2FE;
+  --vx-tag-green: #2F6A3E;   --vx-tag-green-bg: #EEF5F0;
+  --vx-tag-purple: #5843BD;  --vx-tag-purple-bg: #EFEDFA;
+  --vx-tag-red: #9B3434;     --vx-tag-red-bg: #F7EDED;
+  --vx-tag-neutral: #555555; --vx-tag-neutral-bg: #F2F2F2;
+  --vx-dot-orange: #D28E3D;
+  --vx-dot-blue: #4976F4;
+  --vx-dot-green: #589E67;
+  --vx-dot-purple: #5843BD;
+  --vx-dot-red: #AF4B4B;
+
+  --vx-shadow-pop: 0 18px 40px -18px rgba(10, 10, 10, 0.22), 0 2px 6px rgba(10, 10, 10, 0.04);
+  --vx-radius-lg: 12px; /* the window frame and the page's cards */
+  --vx-radius: 4px;     /* the app: cards, buttons, inputs */
+  --vx-radius-sm: 4px;
+  --vx-radius-xs: 4px;
+  --vx-radius-nav: 10px; /* sidebar items are rounder in the app */
+}
+
+[data-theme="dark"] {
+  --vx-bg: #0F1014;
+  --vx-bg-2: #0A0B0E;
+  --vx-bg-3: #181A20;
+  --vx-border: #252830;
+  --vx-border-strong: #3A3E48;
+  --vx-text: #F3F4F6;
+  --vx-text-2: #A4A8B1;
+  --vx-text-3: #5D626C;
+  --vx-nav: #A4A8B1;
+  --vx-ink: #F3F4F6;
+  --vx-bar: #8675D5;
+  --vx-brand: #8675D5;
+  --vx-active: #FF8A5C;
+  --vx-active-bg: rgba(255, 102, 51, 0.14);
+  --vx-brand-soft: rgba(134, 117, 213, 0.16);
+  --vx-on-brand: #0A0B0E;
+
+  --vx-tag-orange: #F2B77E;  --vx-tag-orange-bg: rgba(242, 183, 126, 0.12);
+  --vx-tag-blue: #9AB6FF;    --vx-tag-blue-bg: rgba(154, 182, 255, 0.12);
+  --vx-tag-green: #8FD0A0;   --vx-tag-green-bg: rgba(143, 208, 160, 0.12);
+  --vx-tag-purple: #B9ADF0;  --vx-tag-purple-bg: rgba(134, 117, 213, 0.18);
+  --vx-tag-red: #F0A0A0;     --vx-tag-red-bg: rgba(240, 160, 160, 0.12);
+  --vx-tag-neutral: #B5B9C2; --vx-tag-neutral-bg: rgba(255, 255, 255, 0.06);
+  --vx-dot-orange: #E9A35A;
+  --vx-dot-blue: #7D9DFA;
+  --vx-dot-green: #74BE88;
+  --vx-dot-purple: #9B8AEB;
+  --vx-dot-red: #E08585;
+
+  --vx-shadow-pop: 0 24px 48px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+/* ---------------------------------------------------
+   Base text inside the layer
+   --------------------------------------------------- */
+.vx {
+  font-family: var(--body);
+  color: var(--vx-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.vx-num { font-variant-numeric: tabular-nums; }
+.vx-muted { color: var(--vx-text-2); }
+
+/* ---------------------------------------------------
+   App window (the frame around every product mock)
+   --------------------------------------------------- */
+.vx-window {
+  background: var(--vx-bg);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-lg);
+  overflow: hidden;
+  text-align: left;
+}
+.vx-window--float { box-shadow: var(--vx-shadow-pop); }
+
+/* Top bar: logo, PRO, orange breadcrumb, and the bell / moon / avatar. */
+.vx-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--vx-border);
+  background: var(--vx-bg);
+}
+.vx-window__logo { display: block; width: 69px; height: auto; flex: none; }
+.vx-window__plan {
+  padding: 1px 7px;
+  border: 1px solid #F7C7B5;
+  border-radius: 999px;
+  color: var(--vx-active);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  flex: none;
+}
+.vx-window__crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vx-active);
+  white-space: nowrap;
+}
+.vx-window__crumb-sep { color: var(--vx-text-3); }
+.vx-window__tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.vx-window__tool {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--vx-border);
+  border-radius: 999px;
+  color: var(--vx-text-2);
+}
+.vx-window__tool svg { width: 14px; height: 14px; }
+.vx-window__me {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1F3A2E;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* minmax(0, …) everywhere: a bare 1fr grows to its widest nowrap child (a
+   long Spanish button label) and the window clips the overflow. */
+.vx-window__body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.vx-window__body--side { grid-template-columns: 196px minmax(0, 1fr); }
+.vx-window__side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  border-right: 1px solid var(--vx-border);
+  background: var(--vx-bg-2);
+}
+.vx-window__back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px 8px;
+  font-size: 12.5px;
+  color: var(--vx-nav);
+}
+.vx-window__back svg { width: 14px; height: 14px; }
+.vx-window__app { padding: 0 8px 8px; font-size: 14px; font-weight: 600; color: var(--vx-text); }
+.vx-window__jump { display: flex; gap: 6px; margin: 0 0 6px; }
+.vx-window__search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--vx-ink);
+  border-radius: var(--vx-radius);
+  background: var(--vx-bg);
+  color: var(--vx-text);
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.vx-window__search svg { width: 13px; height: 13px; flex: none; }
+.vx-window__search kbd,
+.vx-kbd {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-xs);
+  font: inherit;
+  font-size: 10px;
+  color: var(--vx-text-2);
+  background: var(--vx-bg-2);
+  flex: none;
+}
+.vx-window__add {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--vx-ink);
+  border-radius: var(--vx-radius);
+  background: var(--vx-bg);
+  color: var(--vx-text);
+}
+.vx-window__add svg { width: 14px; height: 14px; }
+.vx-window__group {
+  margin: 12px 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vx-text-2);
+}
+.vx-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--vx-radius-nav);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vx-nav);
+  white-space: nowrap;
+}
+.vx-nav-item svg { width: 15px; height: 15px; flex: none; }
+.vx-nav-item--active {
+  background: var(--vx-active-bg);
+  color: var(--vx-active);
+  font-weight: 600;
+}
+.vx-window__main {
+  min-width: 0;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+}
+
+@media (max-width: 680px) {
+  .vx-window__body--side { grid-template-columns: minmax(0, 1fr); }
+  .vx-window__side { display: none; }
+  .vx-window__tool { display: none; }
+  .vx-window__main { padding: 14px; }
+}
+
+/* ---------------------------------------------------
+   Page head inside a mock (title, subtitle, actions)
+   --------------------------------------------------- */
+.vx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.vx-head__title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--vx-text);
+}
+.vx-head__sub { margin-top: 4px; font-size: 13px; color: var(--vx-text-2); }
+.vx-head__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Mock buttons are spans, not <button>: they are a picture of the app,
+   and a control that does nothing is a dead control. */
+.vx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--vx-radius);
+  border: 1px solid var(--vx-ink);
+  background: var(--vx-bg);
+  color: var(--vx-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.vx-btn svg { width: 14px; height: 14px; }
+.vx-btn--primary {
+  height: 34px;
+  padding: 0 14px;
+  border-color: transparent;
+  background: var(--vx-brand);
+  color: #FFFFFF;
+}
+
+/* Underlined tabs with icons (Board / List), as in the app. */
+.vx-tabs {
+  display: inline-flex;
+  gap: 18px;
+  font-size: 13px;
+}
+.vx-tabs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  color: var(--vx-text-2);
+  font-weight: 500;
+}
+.vx-tabs__item svg { width: 14px; height: 14px; }
+.vx-tabs__item--active { color: var(--vx-text); box-shadow: inset 0 -2px 0 var(--vx-brand); }
+
+/* ---------------------------------------------------
+   Card
+   --------------------------------------------------- */
+.vx-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+  background: var(--vx-bg);
+}
+.vx-card--flush { padding: 0; overflow: hidden; }
+.vx-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.vx-card--flush .vx-card__head { margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--vx-border); }
+.vx-card__title { font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--vx-text); }
+.vx-card__sub { margin-top: 2px; font-size: 12px; color: var(--vx-text-2); }
+.vx-card__link { font-size: 12px; font-weight: 500; color: var(--vx-brand); white-space: nowrap; }
+
+.vx-grid { display: grid; gap: 12px; }
+.vx-grid--stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.vx-grid--2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+/* ---------------------------------------------------
+   Stat tile
+   --------------------------------------------------- */
+.vx-stat { display: flex; flex-direction: column; gap: 4px; }
+.vx-stat__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--vx-text-3);
+}
+.vx-stat__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+  background: var(--vx-bg);
+  color: var(--vx-text);
+}
+.vx-stat__icon svg { width: 15px; height: 15px; }
+.vx-stat__chev { width: 15px; height: 15px; }
+.vx-stat__label { font-size: 12.5px; color: var(--vx-text-2); }
+.vx-stat__value {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--vx-text);
+  font-variant-numeric: tabular-nums;
+}
+.vx-stat__note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--vx-text-2);
+}
+
+@media (max-width: 560px) {
+  .vx-grid--stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .vx-grid--stats .vx-stat { padding: 12px; }
+  .vx-grid--stats .vx-stat__top { margin-bottom: 4px; }
+  .vx-grid--stats .vx-stat__chev { display: none; }
+  .vx-grid--stats .vx-stat__value { font-size: 20px; }
+}
+
+/* Trend chip (+12%) */
+.vx-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: var(--vx-radius-xs);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.vx-trend svg { width: 12px; height: 12px; }
+.vx-trend--up { color: var(--vx-tag-green); background: var(--vx-tag-green-bg); }
+.vx-trend--down { color: var(--vx-tag-red); background: var(--vx-tag-red-bg); }
+
+/* ---------------------------------------------------
+   Tag + status dot
+   --------------------------------------------------- */
+.vx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--vx-radius-xs);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--vx-tag-neutral);
+  background: var(--vx-tag-neutral-bg);
+}
+.vx-tag--orange { color: var(--vx-tag-orange); background: var(--vx-tag-orange-bg); }
+.vx-tag--blue { color: var(--vx-tag-blue); background: var(--vx-tag-blue-bg); }
+.vx-tag--green { color: var(--vx-tag-green); background: var(--vx-tag-green-bg); }
+.vx-tag--purple { color: var(--vx-tag-purple); background: var(--vx-tag-purple-bg); }
+.vx-tag--red { color: var(--vx-tag-red); background: var(--vx-tag-red-bg); }
+.vx-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.vx-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vx-text-3);
+  flex: none;
+}
+.vx-dot--orange { background: var(--vx-dot-orange); }
+.vx-dot--blue { background: var(--vx-dot-blue); }
+.vx-dot--green { background: var(--vx-dot-green); }
+.vx-dot--purple { background: var(--vx-dot-purple); }
+.vx-dot--red { background: var(--vx-dot-red); }
+
+/* ---------------------------------------------------
+   Avatar (initials, never a real face)
+   --------------------------------------------------- */
+.vx-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 600;
+  flex: none;
+  color: var(--vx-tag-neutral);
+  background: var(--vx-tag-neutral-bg);
+  box-shadow: 0 0 0 2px var(--vx-bg);
+}
+.vx-avatar--orange { color: var(--vx-tag-orange); background: var(--vx-tag-orange-bg); }
+.vx-avatar--blue { color: var(--vx-tag-blue); background: var(--vx-tag-blue-bg); }
+.vx-avatar--green { color: var(--vx-tag-green); background: var(--vx-tag-green-bg); }
+.vx-avatar--purple { color: var(--vx-tag-purple); background: var(--vx-tag-purple-bg); }
+.vx-avatar--red { color: var(--vx-tag-red); background: var(--vx-tag-red-bg); }
+.vx-avatars { display: inline-flex; }
+.vx-avatars .vx-avatar + .vx-avatar { margin-left: -6px; }
+
+/* ---------------------------------------------------
+   Kanban board (CRM deals)
+   --------------------------------------------------- */
+.vx-kanban {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(196px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.vx-kanban__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 8px;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+  background: var(--vx-bg);
+}
+.vx-kanban__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 2px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vx-text);
+}
+.vx-kanban__count { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--vx-text-2); font-variant-numeric: tabular-nums; }
+.vx-kanban__sum { padding: 0 2px; margin-top: -6px; font-size: 11.5px; color: var(--vx-text-2); font-variant-numeric: tabular-nums; }
+.vx-kanban__card {
+  display: grid;
+  gap: 8px;
+  padding: 11px 12px;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-sm);
+  background: var(--vx-bg);
+}
+.vx-kanban__card--lift { box-shadow: var(--vx-shadow-pop); transform: rotate(-1.2deg); }
+.vx-kanban__title { font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--vx-text); }
+.vx-kanban__value { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.vx-kanban__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--vx-text-2);
+}
+
+/* ---------------------------------------------------
+   Table (contacts, invoices)
+   --------------------------------------------------- */
+.vx-table { display: grid; font-size: 13px; }
+.vx-table__row {
+  display: grid;
+  grid-template-columns: var(--vx-cols, repeat(4, minmax(0, 1fr)));
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--vx-border);
+}
+.vx-table__row:last-child { border-bottom: 0; }
+.vx-table__row--head {
+  min-height: 34px;
+  background: var(--vx-bg-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--vx-text-2);
+}
+.vx-table__cell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vx-table__cell--strong { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+/* A flex cell drops text-overflow on bare text; wrap long text in .vx-trunc. */
+.vx-trunc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vx-table__cell--num { text-align: right; font-variant-numeric: tabular-nums; }
+.vx-table__cell--muted { color: var(--vx-text-2); }
+
+@media (max-width: 560px) {
+  .vx-table__cell--opt { display: none; }
+  .vx-table__row { --vx-cols: var(--vx-cols-sm, minmax(0, 1fr) auto auto); }
+}
+
+/* ---------------------------------------------------
+   Bar chart (Money in by month)
+   --------------------------------------------------- */
+.vx-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+.vx-chart__y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--vx-chart-h, 168px);
+  font-size: 11px;
+  color: var(--vx-text-2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-0.5em);
+}
+.vx-chart__plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(4px, 1.6%, 12px);
+  height: var(--vx-chart-h, 168px);
+}
+.vx-chart__plot::before {
+  /* dashed gridlines at 100/75/50/25%, solid baseline */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--vx-border) 50%, transparent 0) 0 0 / 6px 1px repeat-x,
+    linear-gradient(to right, var(--vx-border) 50%, transparent 0) 0 25% / 6px 1px repeat-x,
+    linear-gradient(to right, var(--vx-border) 50%, transparent 0) 0 50% / 6px 1px repeat-x,
+    linear-gradient(to right, var(--vx-border) 50%, transparent 0) 0 75% / 6px 1px repeat-x,
+    linear-gradient(var(--vx-border), var(--vx-border)) 0 100% / 100% 1px no-repeat;
+  pointer-events: none;
+}
+.vx-chart__col { position: relative; flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; }
+.vx-chart__bar {
+  position: relative;
+  width: 100%;
+  min-height: 2px;
+  height: var(--vx-h, 0%);
+  border-radius: var(--vx-radius-xs) var(--vx-radius-xs) 0 0;
+  background: var(--vx-bar);
+}
+.vx-chart__col--hi .vx-chart__bar { background: var(--vx-brand); }
+.vx-chart__col--brand .vx-chart__bar { background: var(--vx-brand); }
+.vx-chart__x {
+  grid-column: 2;
+  display: flex;
+  gap: clamp(4px, 1.6%, 12px);
+  font-size: 11px;
+  color: var(--vx-text-2);
+}
+/* min-width: 0 keeps each label exactly as wide as its bar; without it a
+   label wider than its bar pushes the whole row sideways on a phone. */
+.vx-chart__x span { flex: 1 1 0; min-width: 0; overflow: hidden; text-align: center; white-space: nowrap; }
+.vx-chart__lbl-sm { display: none; }
+@media (max-width: 560px) {
+  .vx-chart__x { font-size: 10px; }
+  .vx-chart__lbl { display: none; }
+  .vx-chart__lbl-sm { display: inline; }
+}
+.vx-chart__tip {
+  position: absolute;
+  bottom: calc(var(--vx-h, 0%) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+  background: var(--vx-bg);
+  box-shadow: var(--vx-shadow-pop);
+  font-size: 11.5px;
+  color: var(--vx-text-2);
+  white-space: nowrap;
+}
+.vx-chart__tip strong { font-size: 14px; font-weight: 600; color: var(--vx-text); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------
+   Lists: agenda and activity feed
+   --------------------------------------------------- */
+.vx-list { display: grid; gap: 8px; }
+.vx-list__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-sm);
+  background: var(--vx-bg);
+}
+.vx-list__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--vx-radius-sm);
+  background: var(--vx-bg-3);
+  color: var(--vx-text-2);
+}
+.vx-list__icon svg { width: 14px; height: 14px; }
+.vx-list__title { font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--vx-text); }
+.vx-list__sub { margin-top: 2px; font-size: 12px; color: var(--vx-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vx-list__meta { font-size: 11.5px; color: var(--vx-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------
+   Approval bar ("Nothing goes out until you say so")
+   --------------------------------------------------- */
+.vx-approve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--vx-brand);
+  border-radius: var(--vx-radius);
+  background: var(--vx-brand-soft);
+  font-size: 13px;
+}
+.vx-approve__text { flex: 1 1 200px; color: var(--vx-text); }
+.vx-approve__text small { display: block; font-size: 12px; color: var(--vx-text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-kanban__card--lift { transform: none; }
+}
+
+/* ===================================================
+   PAGE SECTIONS built on the layer (CRM, Money, brain)
+   ===================================================
+   The section header reuses the page's .positioning__header / .section-tag /
+   .section-headline so the new sections sit in the current page; step 3 of
+   the plan restyles those headers everywhere at once. */
+.vx-section {
+  padding: 96px 24px;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.vx-section--alt { background: var(--surface2); }
+.vx-section__inner { width: 100%; max-width: 1180px; display: grid; gap: 40px; }
+.vx-section__inner > .positioning__header { margin-bottom: 0; }
+.vx-section__visual { min-width: 0; }
+
+.vx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.vx-toolbar__sum { font-size: 12px; }
+.vx-toolbar__sum strong { color: var(--vx-text); font-weight: 600; }
+
+.vx-grid--money { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+@media (max-width: 880px) { .vx-grid--money { grid-template-columns: minmax(0, 1fr); } }
+
+/* Feature points under a mock */
+.vx-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.vx-point {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--vx-radius-lg);
+  background: var(--surface);
+}
+.vx-point__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: var(--purple-dim);
+  color: var(--purple);
+}
+[data-theme="dark"] .vx-point__icon { color: var(--purple-light); }
+.vx-point__title { margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--text); }
+.vx-point__desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text2); }
+
+.vx-section__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.vx-section__foot--end { justify-content: center; }
+.vx-section__note { margin: 0; max-width: 680px; font-size: 13px; line-height: 1.6; color: var(--text2); }
+
+/* "More about the CRM" — each product section links to its own page (/products/*). */
+.vx-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vx-orange-ink, #C2410C);
+  text-decoration: none;
+}
+.vx-more svg { transition: transform 0.15s ease; }
+.vx-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.vx-more:hover svg { transform: translateX(3px); }
+.vx-more:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
+
+/* Business plans mock (PlanMock): the plan card and the "In the plan" checklist. */
+.vx-plan { display: grid; gap: 12px; }
+.vx-plan__biz { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vx-plan__name { display: grid; flex: 1; min-width: 0; }
+.vx-plan__name strong { font-size: 13px; font-weight: 600; color: var(--vx-text); }
+.vx-plan__name span { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vx-plan__tags { display: flex; flex: none; gap: 6px; }
+.vx-plan__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.vx-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.vx-checks li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--vx-text); }
+.vx-checks__mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: var(--vx-radius-xs);
+  background: var(--vx-tag-green-bg);
+  color: var(--vx-tag-green);
+}
+@media (max-width: 480px) { .vx-plan__tags .vx-tag:first-child { display: none; } }
+
+/* The page's call to action. Orange fill, white bold text >= 15px, >= 49px tall (DESIGN.md). */
+.vx-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: var(--vx-action);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.vx-cta:hover { background: var(--vx-action-hover); color: #FFFFFF; }
+.vx-cta:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+/* "Moil never moves your money" — the dark rule band */
+.vx-rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  padding: 20px 22px;
+  border-radius: var(--vx-radius-lg);
+  background: #241C4A; /* Moil's deep navy (the app's --navy-deep) */
+  color: #DCD7F2;
+}
+[data-theme="dark"] .vx-rule { background: var(--surface3); border: 1px solid var(--border2); }
+.vx-rule__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+.vx-rule p { flex: 1 1 320px; margin: 0; font-size: 15px; line-height: 1.6; }
+.vx-rule strong { color: #FFFFFF; font-weight: 700; }
+
+@media (max-width: 680px) {
+  .vx-section { padding: 64px 16px; }
+  .vx-section__inner { gap: 28px; }
+  .vx-cta { width: 100%; }
+}
+
+/* Moil 360 band (step 4): the Brand DNA card. */
+.vx-brand {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
+  font-size: 13px;
+}
+.vx-brand__label { color: var(--vx-text-2); }
+.vx-brand__value { color: var(--vx-text); font-weight: 500; }
+.vx-swatches { display: flex; gap: 6px; }
+.vx-swatches i {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%; /* round, as on the app's Brand DNA card */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* ===================================================
+   ONE PLACE (.vx-team) and RUN BY MOIL (.vx-flow), 2026-12-02
+   ===================================================
+   Two page sections drawn in the Venture kit's patterns, in Moil's colours:
+   a framed panel with a toolbar, a directory list beside a profile card, kit
+   badges (4px, tinted), status pills (round, with a dot), a timeline, a task
+   card with a progress bar, and the kit's buttons. Purple is structure and
+   orange is the action or "waiting for you", as everywhere on the page. */
+.vx-page {
+	--vx-orange-ink: #C2410C;   /* orange text on a light orange tint (5:1) */
+	--vx-orange-tint: rgba(255, 102, 51, 0.1);
+	--vx-purple-ink: var(--purple);
+}
+[data-theme="dark"] .vx-page {
+	--vx-orange-ink: #FF8A5C;
+	--vx-orange-tint: rgba(255, 102, 51, 0.14);
+	--vx-purple-ink: var(--purple-light);
+}
+
+/* ---------- the frame ---------- */
+.vx-team {
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--surface);
+	text-align: left;
+	box-shadow:
+		0 1px 2px rgba(13, 9, 28, 0.05),
+		0 32px 64px -44px rgba(88, 67, 190, 0.35);
+}
+.vx-team__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	min-height: 56px;
+	padding: 10px 20px;
+	border-bottom: 1px solid var(--border);
+}
+.vx-team__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--text);
+}
+.vx-team__titleicon {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	color: var(--vx-purple-ink);
+}
+.vx-team__count {
+	padding: 2px 7px;
+	border-radius: 4px;
+	background: var(--purple-dim);
+	color: var(--vx-purple-ink);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+.vx-team__memory {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--vx-orange-tint);
+	color: var(--vx-orange-ink);
+	font-size: 12px;
+	font-weight: 600;
+}
+.vx-team__dot,
+.vx-flow__statusdot {
+	width: 6px;
+	height: 6px;
+	flex: none;
+	border-radius: 50%;
+	background: #FF6633;
+}
+
+/* ---------- directory (left) ---------- */
+.vx-team__body { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+.vx-team__list {
+	display: flex;
+	flex-direction: column;
+	border-right: 1px solid var(--border);
+	background: var(--bg);
+}
+.vx-team__row {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 12px;
+	flex: 1 0 auto;
+	width: 100%;
+	min-height: 76px;
+	padding: 12px 18px;
+	border: 0;
+	border-bottom: 1px solid var(--border);
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.vx-team__row:last-child { border-bottom: 0; }
+.vx-team__row:hover { background: var(--surface); }
+.vx-team__row:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
+.vx-team__row.is-active {
+	background: color-mix(in srgb, #FF6633 7%, var(--surface));
+	box-shadow: inset 3px 0 0 #FF6633;
+}
+.vx-team__avatar {
+	position: relative;
+	display: block;
+	width: 40px;
+	height: 40px;
+	flex: none;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var(--purple-dim);
+	box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--border2);
+}
+.vx-team__row.is-active .vx-team__avatar { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #FF6633; }
+.vx-team__zoom { position: absolute; display: block; }
+.vx-team__avatar img { object-fit: cover; }
+.vx-team__rowtext { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vx-team__name { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--text); }
+.vx-team__line { font-size: 13px; line-height: 1.45; color: var(--text2); }
+.vx-team__tool {
+	padding: 3px 7px;
+	border-radius: 4px;
+	background: var(--purple-dim);
+	color: var(--vx-purple-ink);
+	font-size: 11.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+.vx-team__row.is-active .vx-team__tool { background: var(--vx-orange-tint); color: var(--vx-orange-ink); }
+
+/* ---------- profile card (right) ---------- */
+.vx-team__detail { display: flex; min-width: 0; }
+.vx-team__panel { display: flex; flex-direction: column; width: 100%; padding: 20px 20px 0; }
+.vx-team__panel[hidden] { display: none; }
+.vx-team__cover {
+	position: relative;
+	aspect-ratio: 16 / 5;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--purple-dim);
+}
+.vx-team__cover img { object-fit: cover; }
+.vx-team__cover::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, transparent 55%, rgba(13, 9, 28, 0.28));
+}
+.vx-team__profile {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 16px;
+	padding: 12px 4px 0 16px;
+}
+/* Only the avatar rises into the cover; the name sits below it. */
+.vx-team__avatar--lg {
+	width: 72px;
+	height: 72px;
+	margin-top: -48px;
+	box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--border);
+}
+.vx-team__who { min-width: 0; }
+.vx-team__panelname { margin: 0; font-size: 21px; font-weight: 650; line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
+.vx-team__paneljob { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
+.vx-team__tool--lg { margin-top: 4px; padding: 4px 9px; font-size: 12px; }
+.vx-team__content { padding: 22px 4px 20px; }
+.vx-team__label {
+	margin: 0 0 10px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--text3);
+}
+.vx-team__asks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vx-team__ask {
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr) 24px;
+	align-items: center;
+	gap: 12px;
+	min-height: 52px;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: var(--surface);
+}
+.vx-team__askicon {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 4px;
+	background: var(--purple-dim);
+	color: var(--vx-purple-ink);
+}
+.vx-team__asktext { font-size: 14.5px; font-weight: 500; line-height: 1.45; color: var(--text); }
+.vx-team__enter {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 22px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	color: var(--text3);
+}
+.vx-team__composer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 54px;
+	margin-top: 14px;
+	padding: 8px 8px 8px 16px;
+	border: 1px solid var(--border2);
+	border-radius: 4px;
+	background: var(--surface);
+	box-shadow: 0 0 0 4px var(--purple-dim);
+}
+.vx-team__placeholder { flex: 1; min-width: 0; font-size: 14.5px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vx-team__iconbtn {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	flex: none;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	color: var(--text2);
+}
+.vx-team__iconbtn--send {
+	border-color: rgba(255, 255, 255, 0.22);
+	background: #FF6633;
+	color: #FFFFFF;
+	box-shadow: 0 0 0 1px #E2521C, inset 0 8px 10px rgba(255, 255, 255, 0.18);
+}
+.vx-team__note {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: auto -20px 0;
+	padding: 14px 24px;
+	border-top: 1px solid var(--border);
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: var(--text2);
+}
+.vx-team__note svg { flex: none; margin-top: 2px; color: var(--vx-purple-ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+	.vx-team__panel { animation: vx-team-in 0.24s ease both; }
+	@keyframes vx-team-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+
+@media (max-width: 960px) {
+	.vx-team__body { grid-template-columns: minmax(0, 1fr); }
+	.vx-team__list {
+		flex-direction: row;
+		gap: 8px;
+		padding: 12px;
+		overflow-x: auto;
+		border-right: 0;
+		border-bottom: 1px solid var(--border);
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+	.vx-team__list::-webkit-scrollbar { display: none; }
+	.vx-team__row {
+		grid-template-columns: 32px auto;
+		flex: 0 0 auto;
+		width: auto;
+		min-height: 0;
+		padding: 6px 12px 6px 6px;
+		border: 1px solid var(--border);
+		border-radius: 4px;
+		background: var(--surface);
+		scroll-snap-align: start;
+	}
+	.vx-team__row:last-child { border-bottom: 1px solid var(--border); }
+	.vx-team__row.is-active { border-color: #FF6633; box-shadow: none; }
+	.vx-team__row .vx-team__avatar { width: 32px; height: 32px; }
+	.vx-team__line,
+	.vx-team__row .vx-team__tool { display: none; }
+	.vx-team__name { font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+	.vx-team__bar { padding: 10px 14px; }
+	.vx-team__panel { padding: 12px 12px 0; }
+	.vx-team__cover { aspect-ratio: 16 / 8; }
+	.vx-team__profile { grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 10px 0 0 10px; }
+	.vx-team__avatar--lg { width: 60px; height: 60px; margin-top: -40px; grid-row: span 2; }
+	.vx-team__tool--lg { grid-column: 2; justify-self: start; margin: 0; }
+	.vx-team__panelname { font-size: 19px; }
+	.vx-team__content { padding: 18px 0 16px; }
+	.vx-team__ask { grid-template-columns: 28px minmax(0, 1fr); }
+	.vx-team__enter { display: none; }
+	.vx-team__asktext { font-size: 14px; }
+	.vx-team__note { margin-inline: -12px; padding: 12px 14px; }
+}
+
+/* ---------- RUN BY MOIL: timeline + task card ---------- */
+.vx-flow {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 40px;
+	align-items: center;
+	margin-bottom: 20px;
+	text-align: left;
+}
+.vx-flow__steps { list-style: none; margin: 0; padding: 0; }
+.vx-flow__step {
+	position: relative;
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr);
+	gap: 16px;
+	padding-bottom: 26px;
+}
+.vx-flow__step:last-child { padding-bottom: 0; }
+.vx-flow__step:not(:last-child)::before {
+	content: '';
+	position: absolute;
+	left: 19.5px;
+	top: 46px;
+	bottom: 6px;
+	border-left: 1px dashed var(--border2);
+}
+.vx-flow__marker {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--border2);
+	border-radius: 4px;
+	background: var(--surface);
+	color: var(--vx-purple-ink);
+	font-size: 15px;
+	font-weight: 700;
+}
+.vx-flow__step--you .vx-flow__marker {
+	border-color: rgba(255, 255, 255, 0.22);
+	background: #FF6633;
+	color: #FFFFFF;
+	box-shadow: 0 0 0 1px #E2521C, 0 0 0 4px rgba(255, 102, 51, 0.14), inset 0 8px 10px rgba(255, 255, 255, 0.18);
+}
+.vx-flow__stepbody h3 { margin: 8px 0 4px; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--text); }
+.vx-flow__stepbody p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text2); }
+
+.vx-flow__card {
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--surface);
+	box-shadow:
+		0 1px 2px rgba(13, 9, 28, 0.05),
+		0 32px 64px -44px rgba(88, 67, 190, 0.35);
+}
+.vx-flow__cardhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 18px 22px 0; }
+.vx-flow__more { margin-left: auto; color: var(--text3); }
+.vx-flow__badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 7px;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+.vx-flow__badge--ink { background: var(--surface2); color: var(--text2); }
+.vx-flow__badge--purple { background: var(--purple-dim); color: var(--vx-purple-ink); }
+.vx-flow__badge--orange { background: var(--vx-orange-tint); color: var(--vx-orange-ink); }
+.vx-flow__request {
+	display: grid;
+	grid-template-columns: 34px minmax(0, 1fr);
+	gap: 12px;
+	padding: 16px 22px 20px;
+}
+.vx-flow__you {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--surface3);
+	color: var(--text2);
+}
+.vx-flow__from { margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--text2); }
+.vx-flow__ask { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--text); }
+.vx-flow__plan { padding: 18px 22px 20px; border-top: 1px solid var(--border); background: var(--bg); }
+.vx-flow__planhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.vx-flow__plantitle { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.vx-flow__bot {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 4px;
+	background: var(--purple-dim);
+	color: var(--vx-purple-ink);
+}
+.vx-flow__progress { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--text2); }
+.vx-flow__bar { height: 6px; margin: 14px 0 12px; overflow: hidden; border-radius: 999px; background: var(--surface3); }
+.vx-flow__bar span { display: block; height: 100%; border-radius: inherit; background: var(--purple); }
+[data-theme="dark"] .vx-flow__bar span { background: var(--purple-light); }
+.vx-flow__planlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vx-flow__planstep {
+	display: grid;
+	grid-template-columns: 24px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: var(--surface);
+}
+.vx-flow__planstep--waits { border: 1px dashed #FF6633; background: color-mix(in srgb, #FF6633 5%, var(--surface)); }
+.vx-flow__mark {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--purple);
+	color: #FFFFFF;
+}
+.vx-flow__planstep--waits .vx-flow__mark { background: #FF6633; }
+.vx-flow__plantext { font-size: 14px; line-height: 1.45; color: var(--text); }
+.vx-flow__cardfoot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 16px;
+	padding: 14px 22px;
+	border-top: 1px solid var(--border);
+}
+.vx-flow__guard { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--text2); }
+.vx-flow__guard svg { flex: none; color: var(--vx-orange-ink); }
+.vx-flow__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.vx-flow__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 14px;
+	border: 1px solid var(--text);
+	border-radius: 4px;
+	background: var(--surface);
+	color: var(--text);
+	font-size: 14px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.vx-flow__btn--go {
+	border-color: rgba(255, 255, 255, 0.22);
+	background: #FF6633;
+	color: #FFFFFF;
+	font-size: 15px;
+	font-weight: 700;
+	box-shadow: 0 0 0 1px #E2521C, 0 0 0 4px rgba(255, 102, 51, 0.14), inset 0 8px 10px rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- the three rules ---------- */
+.vx-flow__rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; text-align: left; }
+.vx-flow__rule {
+	display: flex;
+	flex-direction: column;
+	padding: 22px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: var(--surface);
+	box-shadow: 0 1px 2px rgba(13, 9, 28, 0.05);
+}
+.vx-flow__rulehead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.vx-flow__ruleicon {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 4px;
+	background: var(--purple-dim);
+	color: var(--vx-purple-ink);
+}
+.vx-flow__rule--waits .vx-flow__ruleicon { background: #FF6633; color: #FFFFFF; }
+.vx-flow__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--purple-dim);
+	color: var(--vx-purple-ink);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.vx-flow__rule--confirm .vx-flow__statusdot { background: var(--purple); }
+.vx-flow__rule--waits .vx-flow__status { background: var(--vx-orange-tint); color: var(--vx-orange-ink); }
+.vx-flow__ruletitle { margin: 18px 0 8px; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--text); }
+.vx-flow__rulelist { list-style: none; margin: 0; padding: 0; }
+.vx-flow__rulelist li {
+	display: grid;
+	grid-template-columns: 16px minmax(0, 1fr);
+	align-items: start;
+	gap: 10px;
+	padding: 10px 0;
+	border-top: 1px solid var(--border);
+	font-size: 14.5px;
+	line-height: 1.5;
+	color: var(--text);
+}
+.vx-flow__rulelist li:first-child { border-top: 0; }
+.vx-flow__rulelist svg { margin-top: 3px; color: var(--vx-purple-ink); }
+.vx-flow__rule--waits .vx-flow__rulelist svg { color: #FF6633; }
+
+/* "Never" is the hard rule: the one dark card, like the money rule band. */
+.vx-flow__rule--never { border-color: #241C4A; background: #241C4A; }
+.vx-flow__rule--never .vx-flow__ruleicon { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+.vx-flow__rule--never .vx-flow__status { background: rgba(255, 255, 255, 0.1); color: #F4F2FF; }
+.vx-flow__rule--never .vx-flow__ruletitle,
+.vx-flow__rule--never .vx-flow__rulelist li { color: #F4F2FF; }
+.vx-flow__rule--never .vx-flow__rulelist li { border-top-color: rgba(255, 255, 255, 0.12); }
+.vx-flow__rule--never .vx-flow__rulelist li:first-child { border-top: 0; }
+.vx-flow__rule--never .vx-flow__rulelist svg { color: #FF8A5C; }
+[data-theme="dark"] .vx-flow__rule--never { border-color: var(--border2); background: var(--surface3); }
+
+@media (max-width: 960px) {
+	.vx-flow { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+	.vx-flow__rules { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+	.vx-flow__cardhead,
+	.vx-flow__request,
+	.vx-flow__plan,
+	.vx-flow__cardfoot { padding-inline: 16px; }
+	.vx-flow__ask { font-size: 16px; }
+	.vx-flow__planstep { grid-template-columns: 24px minmax(0, 1fr); }
+	.vx-flow__planstep .vx-flow__badge { grid-column: 2; justify-self: start; }
+	.vx-flow__actions { width: 100%; }
+	.vx-flow__btn { flex: 1; justify-content: center; }
+	.vx-flow__rule { padding: 18px; }
+}
+
+/* ===================================================
+   THE AGENT, THE EXAMPLE PLAN (2026-12-02)
+   ===================================================
+   The Co-founder chat (AgentMock): the owner's message, Moil's plan with each
+   step's agent and status, an approval card and the composer. The example
+   plan (PlanDocMock): the plan's facts, executive summary, market size and
+   projections. Both are pictures in the app's look (--vx-* tokens), shared by
+   /business and /products/*. Then the agent section on /business. */
+
+/* ---------- the chat (inside .vx-window) ---------- */
+.vx-chat {
+	display: grid;
+	gap: 14px;
+	width: 100%;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 6px 0 2px;
+}
+.vx-chat__me {
+	justify-self: end;
+	display: grid;
+	gap: 4px;
+	max-width: min(78%, 560px);
+}
+.vx-chat__who { justify-self: end; font-size: 11px; font-weight: 500; color: var(--vx-text-2); }
+.vx-chat__me p {
+	margin: 0;
+	padding: 11px 14px;
+	border-radius: 12px 12px 4px 12px;
+	background: var(--vx-brand-soft);
+	color: var(--vx-text);
+	font-size: 13.5px;
+	line-height: 1.5;
+}
+.vx-chat__moil { display: flex; align-items: flex-start; gap: 10px; }
+.vx-chat__avatar {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	flex: none;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #FF6633, #5843BD);
+	color: #FFFFFF;
+}
+.vx-chat__avatar svg { width: 14px; height: 14px; }
+.vx-chat__moil p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--vx-text); }
+
+.vx-run {
+	margin-left: 38px;
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	background: var(--vx-bg);
+}
+.vx-run__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 10px 14px;
+	border-bottom: 1px solid var(--vx-border);
+}
+.vx-run__title { font-size: 13px; font-weight: 600; color: var(--vx-text); }
+.vx-run__progress {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--vx-tag-green-bg);
+	color: var(--vx-tag-green);
+	font-size: 11.5px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.vx-run__steps { list-style: none; margin: 0; padding: 4px 0; }
+.vx-run__step {
+	display: grid;
+	grid-template-columns: 18px minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 10px;
+	padding: 7px 14px;
+	font-size: 13px;
+	color: var(--vx-text);
+}
+.vx-run__mark {
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--vx-tag-green-bg);
+	color: var(--vx-tag-green);
+}
+.vx-run__mark svg { width: 11px; height: 11px; stroke-width: 3; }
+.vx-run__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vx-run__status { min-width: 112px; font-size: 12px; color: var(--vx-text-2); text-align: right; }
+.vx-run__step--waiting .vx-run__mark { background: var(--vx-tag-orange-bg); color: var(--vx-tag-orange); }
+.vx-run__step--waiting .vx-run__status { color: var(--vx-tag-orange); font-weight: 500; }
+
+.vx-approval {
+	margin-left: 38px;
+	padding: 14px 16px;
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	background: var(--vx-bg);
+	box-shadow: inset 3px 0 0 var(--vx-active);
+	display: grid;
+	gap: 12px;
+}
+.vx-approval__head { display: grid; gap: 2px; }
+.vx-approval__title { font-size: 14px; font-weight: 600; color: var(--vx-text); }
+.vx-approval__note { font-size: 12px; color: var(--vx-text-2); }
+.vx-approval__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vx-approval__items li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vx-approval__icon {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	flex: none;
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	background: var(--vx-bg-2);
+	color: var(--vx-text-2);
+}
+.vx-approval__icon svg { width: 14px; height: 14px; }
+.vx-approval__copy { display: grid; min-width: 0; }
+.vx-approval__copy strong { font-size: 13px; font-weight: 600; color: var(--vx-text); }
+.vx-approval__copy span { font-size: 12px; color: var(--vx-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vx-approval__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.vx-chat__composer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 4px;
+	padding: 8px 8px 8px 16px;
+	border: 1px solid var(--vx-border-strong);
+	border-radius: 12px;
+	background: var(--vx-bg);
+}
+.vx-chat__placeholder { flex: 1; min-width: 0; font-size: 13.5px; color: var(--vx-text-3); }
+.vx-chat__btn {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	flex: none;
+	border-radius: 50%;
+	color: var(--vx-text-2);
+}
+.vx-chat__btn svg { width: 15px; height: 15px; }
+.vx-chat__btn--send { background: var(--vx-brand); color: var(--vx-on-brand); }
+
+@media (max-width: 680px) {
+	.vx-run, .vx-approval { margin-left: 0; }
+	.vx-chat__me { max-width: 92%; }
+	.vx-run__step { grid-template-columns: 18px minmax(0, 1fr) auto; }
+	.vx-run__status { display: none; }
+	.vx-run__text { white-space: normal; }
+}
+
+/* ---------- the example plan (inside .vx-window) ---------- */
+.vx-doc { display: grid; gap: 12px; }
+.vx-doc__facts {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	background: var(--vx-bg);
+}
+.vx-doc__fact { display: grid; gap: 2px; min-width: 0; padding: 10px 14px; }
+.vx-doc__fact + .vx-doc__fact { border-left: 1px solid var(--vx-border); }
+.vx-doc__fact span { font-size: 11.5px; color: var(--vx-text-2); }
+.vx-doc__fact strong { font-size: 13.5px; font-weight: 600; color: var(--vx-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vx-doc__text { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--vx-text); }
+.vx-funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vx-funnel__row { display: grid; gap: 3px; }
+.vx-funnel__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	width: var(--vx-w, 100%);
+	min-width: 132px;
+	padding: 7px 10px;
+	border-left: 3px solid var(--vx-brand);
+	border-radius: 0 var(--vx-radius) var(--vx-radius) 0;
+	background: var(--vx-brand-soft);
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--vx-text);
+}
+.vx-funnel__bar b { font-size: 11.5px; font-weight: 700; color: var(--vx-brand); letter-spacing: 0.04em; }
+.vx-funnel__note { font-size: 11.5px; color: var(--vx-text-2); }
+@media (max-width: 680px) {
+	.vx-doc__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.vx-doc__fact:nth-child(3) { border-left: 0; }
+	.vx-doc__fact:nth-child(n + 3) { border-top: 1px solid var(--vx-border); }
+}
+
+/* A line under a picture: "An example plan for a made-up business." */
+.vx-section__caption { margin: 14px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--text3); }
+
+/* ---------- the product tour screens (ToolTour.tsx, /products/*) ----------
+   More screens of each product, in the same app look. Names and figures are
+   invented. The made-up painting company's brand (navy #1F3A5F, clay #E07A3F,
+   linen #F4EDE2) paints its post and its Brand DNA, the way a customer's own
+   brand would in the app. */
+
+/* search bar + filter chips (CRM, Find leads) */
+.vx-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vx-search__field {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 220px;
+	min-width: 0;
+	padding: 8px 12px;
+	border: 1px solid var(--vx-border-strong);
+	border-radius: var(--vx-radius);
+	background: var(--vx-bg);
+	font-size: 13px;
+	color: var(--vx-text);
+}
+.vx-search__field svg { width: 14px; height: 14px; flex: none; color: var(--vx-text-2); }
+.vx-search__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 6px 10px;
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	background: var(--vx-bg-2);
+	font-size: 12.5px;
+	color: var(--vx-text);
+}
+.vx-search__chip svg { width: 12px; height: 12px; color: var(--vx-text-2); }
+.vx-footnote { margin: 0; font-size: 12px; line-height: 1.5; color: var(--vx-text-2); }
+
+/* label / value rows */
+.vx-kv {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 16px;
+	align-items: center;
+	font-size: 13px;
+}
+.vx-kv > * { padding: 9px 0; border-bottom: 1px solid var(--vx-border); }
+.vx-kv > :nth-last-child(-n + 2) { border-bottom: 0; }
+.vx-kv > :nth-child(-n + 2) { padding-top: 2px; }
+.vx-kv__label { min-width: 0; color: var(--vx-text-2); }
+.vx-kv__value { min-width: 0; text-align: right; font-weight: 600; color: var(--vx-text); }
+.vx-kv__label strong { color: var(--vx-text); }
+.vx-kv--stack { grid-template-columns: minmax(0, 1fr); }
+.vx-kv--stack > * { border-bottom: 0; padding: 0; }
+.vx-kv--stack .vx-kv__label { margin-top: 10px; font-size: 12px; }
+.vx-kv--stack .vx-kv__value { margin-top: 6px; text-align: left; font-weight: 400; }
+
+/* a person's header (CRM, a contact) */
+.vx-person { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.vx-person__avatar {
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	flex: none;
+	border-radius: 50%;
+	background: var(--vx-brand-soft);
+	color: var(--vx-brand);
+	font-size: 15px;
+	font-weight: 700;
+}
+.vx-person__name { display: grid; gap: 2px; flex: 1 1 200px; min-width: 0; }
+.vx-person__name strong { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--vx-text); }
+.vx-person__name span { font-size: 12.5px; color: var(--vx-text-2); }
+
+/* an invoice, as a page (Money) */
+.vx-paper {
+	display: grid;
+	gap: 14px;
+	padding: 18px;
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	background: var(--vx-bg);
+}
+.vx-paper__parties { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: start; gap: 16px; }
+.vx-paper__parties > div { display: grid; gap: 2px; min-width: 0; font-size: 12.5px; color: var(--vx-text-2); }
+.vx-paper__parties strong { font-size: 13.5px; font-weight: 600; color: var(--vx-text); }
+.vx-paper__label { margin-bottom: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vx-text-2); }
+.vx-paper__total {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--vx-border);
+	font-size: 12.5px;
+	color: var(--vx-text-2);
+}
+.vx-paper__total strong { margin-left: 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--vx-text); }
+
+/* money in / money out (Money, transactions) */
+.vx-flowicon {
+	display: inline-grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	flex: none;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: var(--vx-tag-neutral-bg);
+	color: var(--vx-tag-neutral);
+	vertical-align: middle;
+}
+.vx-flowicon svg { width: 12px; height: 12px; }
+.vx-flowicon--in { background: var(--vx-tag-green-bg); color: var(--vx-tag-green); }
+
+/* four milestones in a row (Business plan, roadmap) */
+.vx-steps4 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vx-steps4 li { position: relative; display: grid; gap: 4px; align-content: start; padding: 14px 14px 2px 0; border-top: 2px solid var(--vx-border); }
+.vx-steps4 li::before {
+	content: '';
+	position: absolute;
+	top: -6px;
+	left: 0;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--vx-bg);
+	box-shadow: inset 0 0 0 2px var(--vx-brand);
+}
+.vx-steps4 li:first-child { border-top-color: var(--vx-brand); }
+.vx-steps4 li:first-child::before { background: var(--vx-brand); }
+.vx-steps4 span { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--vx-text-2); }
+.vx-steps4 strong { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--vx-text); }
+
+/* a post, ready to approve (Moil 360) */
+.vx-grid--post { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); align-items: start; }
+.vx-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.vx-post {
+	display: grid;
+	overflow: hidden;
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	background: var(--vx-bg);
+}
+.vx-post__head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.vx-post__head > span:last-child { display: grid; min-width: 0; }
+.vx-post__head strong { font-size: 13px; font-weight: 600; color: var(--vx-text); }
+.vx-post__head small { font-size: 11.5px; color: var(--vx-text-2); }
+.vx-post__logo {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	flex: none;
+	border-radius: 50%;
+	background: #1F3A5F;
+	color: #F4EDE2;
+	font-size: 11px;
+	font-weight: 700;
+}
+.vx-post__art {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 8px;
+	aspect-ratio: 16 / 10;
+	padding: 22px 22px 34px;
+	background:
+		radial-gradient(70% 90% at 100% 0%, rgba(224, 122, 63, 0.55), transparent 65%),
+		linear-gradient(160deg, #24456E 0%, #1F3A5F 55%, #182E4B 100%);
+	color: #F4EDE2;
+}
+.vx-post__kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #F2B48D; }
+.vx-post__headline { max-width: 15ch; font-size: clamp(18px, 2.1vw, 26px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+.vx-post__dots { position: absolute; bottom: 12px; left: 50%; display: flex; gap: 5px; transform: translateX(-50%); }
+.vx-post__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(244, 237, 226, 0.45); }
+.vx-post__dots i:first-child { background: #F4EDE2; }
+.vx-post__caption { margin: 0; padding: 12px 12px 0; font-size: 12.5px; line-height: 1.55; color: var(--vx-text); }
+.vx-post__tags { margin: 0; padding: 6px 12px 12px; font-size: 12px; color: var(--vx-brand); }
+
+/* the month, as a calendar (Moil 360) */
+.vx-cal {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 1px;
+	overflow: hidden;
+	border: 1px solid var(--vx-border);
+	border-radius: var(--vx-radius);
+	background: var(--vx-border);
+}
+.vx-cal__wd { padding: 6px 8px; background: var(--vx-bg-2); font-size: 11px; font-weight: 500; color: var(--vx-text-2); }
+.vx-cal__day { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 62px; padding: 6px; background: var(--vx-bg); }
+.vx-cal__day--empty { background: var(--vx-bg-2); }
+.vx-cal__num { font-size: 11px; color: var(--vx-text-2); font-variant-numeric: tabular-nums; }
+.vx-cal__post { padding: 3px 6px; border-left: 2px solid; border-radius: 0 3px 3px 0; font-size: 11px; line-height: 1.3; }
+.vx-cal__title { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.vx-cal__post--blue { border-color: var(--vx-dot-blue); background: var(--vx-tag-blue-bg); color: var(--vx-tag-blue); }
+.vx-cal__post--green { border-color: var(--vx-dot-green); background: var(--vx-tag-green-bg); color: var(--vx-tag-green); }
+.vx-cal__post--orange { border-color: var(--vx-dot-orange); background: var(--vx-tag-orange-bg); color: var(--vx-tag-orange); }
+.vx-cal__legend { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Brand DNA (Moil 360) */
+.vx-dna__logo {
+	display: grid;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	margin-bottom: 14px;
+	border-radius: 12px;
+	background: #1F3A5F;
+	color: #F4EDE2;
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+.vx-dna__swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.vx-dna__swatches span { display: grid; gap: 4px; min-width: 0; }
+.vx-dna__swatches i { display: block; height: 34px; border-radius: var(--vx-radius); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.vx-dna__swatches small { font-size: 11px; color: var(--vx-text-2); }
+.vx-dna__fonts { display: grid; gap: 8px; }
+.vx-dna__font { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--vx-border); border-radius: var(--vx-radius); }
+.vx-dna__font b { width: 40px; flex: none; font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--vx-text); }
+.vx-dna__font--serif b { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.vx-dna__font > span { display: grid; min-width: 0; }
+.vx-dna__font strong { font-size: 13px; font-weight: 600; color: var(--vx-text); }
+.vx-dna__font small { font-size: 11.5px; color: var(--vx-text-2); }
+
+@media (max-width: 1080px) {
+	.vx-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.vx-grid--3 > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 880px) {
+	.vx-grid--post, .vx-grid--3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+	.vx-paper__parties { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	.vx-paper__parties > :last-child { grid-column: 1 / -1; justify-self: start; }
+	.vx-steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+	.vx-cal__day { min-height: 40px; padding: 4px; }
+	.vx-cal__wd { padding: 5px 4px; text-align: center; }
+	.vx-cal__post { height: 5px; padding: 0; border-left: 0; border-radius: 3px; }
+	.vx-cal__post--blue { background: var(--vx-dot-blue); }
+	.vx-cal__post--green { background: var(--vx-dot-green); }
+	.vx-cal__post--orange { background: var(--vx-dot-orange); }
+	.vx-cal__title { display: none; }
+}
+
+/* ---------- the agent section on /business ---------- */
+.vx-agent { overflow: clip; }
+.vx-agent__stage { position: relative; }
+.vx-agent__stage::before {
+	content: '';
+	position: absolute;
+	inset: 6% 2% -4%;
+	z-index: 0;
+	background:
+		radial-gradient(55% 60% at 28% 38%, rgba(88, 67, 190, 0.2), transparent 70%),
+		radial-gradient(45% 55% at 78% 72%, rgba(255, 102, 51, 0.16), transparent 70%);
+	filter: blur(36px);
+	pointer-events: none;
+}
+.vx-agent__stage > * { position: relative; z-index: 1; }
+.vx-agent__can { display: grid; gap: 18px; }
+.vx-agent__subhead { margin: 8px 0 0; text-align: center; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.vx-agent__products {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+}
+.vx-agent__product {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 20px;
+	border: 1px solid var(--border);
+	border-radius: var(--vx-page-radius, 4px);
+	background: var(--surface);
+}
+.vx-agent__icon {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--vx-page-radius, 4px);
+	background: var(--purple-dim);
+	color: var(--purple);
+}
+[data-theme="dark"] .vx-agent__icon { color: var(--purple-light); }
+.vx-agent__title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.vx-agent__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; flex: 1; }
+.vx-agent__list li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--text2); }
+.vx-agent__list svg { margin-top: 3px; flex: none; color: var(--vx-orange-ink, #C2410C); }
+.vx-agent__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding-top: 12px;
+	border-top: 1px solid var(--border);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--vx-orange-ink, #C2410C);
+	text-decoration: none;
+}
+.vx-agent__more svg { transition: transform 0.15s ease; }
+.vx-agent__more:hover svg { transform: translateX(3px); }
+.vx-agent__more:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 1080px) { .vx-agent__products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vx-agent__products { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===================================================
+   RESTYLE (redesign steps 3 and 4): the kept /business sections in the
+   dashboard LAYOUT, in Moil's own colours. Scoped to .vx-page, the
+   BusinessPageContent root, so the other layouts that share business.css are
+   untouched. Class names the evals lock are restyled here, never renamed.
+
+   Owner, 2026-12-02: take the Figma kit's patterns (flat cards, thin rules,
+   small corners, pill labels, plain buttons), NOT its colours or fonts. So the
+   surfaces stay business.css's purple-tinted ones, accent words stay orange,
+   labels are purple, and Inter stays the face.
+   =================================================== */
+/* The kit's corners: 4px on cards, buttons, badges and fields; 8px only on
+   the large framed panels (the job directory, the request card). */
+.vx-page {
+	--vx-page-radius: 4px;
+	--vx-page-radius-sm: 8px;
+	--vx-page-shadow: 0 1px 2px rgba(13, 9, 28, 0.06);
+	/* The accent word in a headline is orange (DESIGN.md). business.css sets
+	   --business-accent only inside .business-system-section, so the
+	   .vx-section and positioning headlines rendered it black until 2026-12-02. */
+	--business-accent: #FF6633;
+}
+[data-theme="dark"] .vx-page { --vx-page-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+
+/* One headline style for every section: sentence case, tight. */
+.vx-page .section-headline {
+	font-size: clamp(34px, 4.2vw, 54px);
+	font-weight: 650;
+	line-height: 1.06;
+	letter-spacing: -0.035em;
+	text-transform: none;
+	text-wrap: balance;
+}
+@media (max-width: 640px) {
+	.vx-page .section-headline { font-size: clamp(30px, 8.4vw, 38px); }
+}
+
+/* Section label: the kit's pill shape, in Moil purple with an orange dot. */
+.vx-page .section-tag {
+	display: inline-flex;
+	width: auto;
+	margin-inline: auto;
+	padding: 5px 11px;
+	border: 1px solid var(--border2);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--purple);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+}
+[data-theme="dark"] .vx-page .section-tag { color: var(--purple-light); }
+.vx-page .section-tag::before {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--orange);
+}
+.vx-page .business-section-header .section-tag { margin-inline: 0; }
+
+/* Cards: the kit's card. 4px corners, a 1px border, almost no shadow. */
+.vx-page .built__point,
+.vx-page .bilingual-v2__lab,
+.vx-page .bilingual-v2 .bilingual-card,
+.vx-page .vx-point {
+	border-color: var(--border);
+	border-radius: var(--vx-page-radius);
+	box-shadow: var(--vx-page-shadow);
+}
+.vx-page .vx-point__icon,
+.vx-page .vx-rule,
+.vx-page .vx-rule__icon { border-radius: var(--vx-page-radius); }
+.vx-page .faq-v2 .faq-list { border-radius: var(--vx-page-radius-sm); }
+
+/* Bilingual: the slider frames two mocks of the app, not screenshots. */
+.vx-page .bilingual-v2 .bislider {
+	border-color: var(--border);
+	border-radius: var(--vx-page-radius-sm);
+}
+.bislider__layer--markup {
+	pointer-events: none;
+	overflow: hidden;
+}
+/* The Spanish (base) layer stays in flow so the frame takes the mock's height;
+   the English layer sits on top of it and is clipped. */
+.bislider__layer--markup:not(.bislider__layer--top) { position: relative; }
+.bislider__layer--markup > div { height: 100%; }
+.bislider__layer--markup .vx-window { height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 760px) {
+	.vx-page .bilingual-v2__lab { padding: 6px; }
+}
+/* Language chips (still the brand's orange) sit at the foot of the frame,
+   clear of the mock's top bar. */
+.vx-page .bilingual-v2 .bislider:has(.bislider__layer--markup) .bislider__chip {
+	top: auto;
+	bottom: 12px;
+}
+.bislider__layer--markup .vx-window__main { padding-bottom: 52px; }
+
+/* Buttons: the kit's button, in Moil's colours (Figma "Button Styles").
+   4px corners, 18px side padding, an 8px gap for the icon. The orange action
+   is the kit's "stylized" primary: a 1px darker ring, a 4px soft halo and a
+   light top edge. Secondary is the kit's "secondary border": white with a 1px
+   ink outline. No lift, no glow, no shine on hover; the fill just lightens.
+   DESIGN.md still holds: white bold text >= 15px on orange, >= 49px tall. */
+.vx-page :is(.business-hero__actions > a, .btn-primary, .btn-secondary, .made__cta, .preview-submit, .price-btn, .vx-cta, .nav-cta) {
+	gap: 8px;
+	border-radius: 4px;
+	transform: none;
+	letter-spacing: 0;
+}
+.vx-page :is(.business-hero__actions > a, .btn-primary, .btn-secondary, .made__cta, .vx-cta) {
+	min-height: 50px;
+	padding: 0 18px;
+	font-size: 16px;
+}
+.vx-page :is(.business-hero__actions > a[data-signup-cta], .btn-primary, .made__cta, .price-btn.pbtn-pri, .vx-cta, .nav-cta, .preview-submit) {
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	background: var(--vx-action);
+	color: #FFFFFF;
+	font-weight: 700;
+	box-shadow:
+		0 0 0 1px #E2521C,
+		0 0 0 4px rgba(255, 102, 51, 0.14),
+		inset 0 10px 12px rgba(255, 255, 255, 0.18);
+}
+.vx-page :is(.business-hero__actions > a[data-signup-cta], .btn-primary, .made__cta, .price-btn.pbtn-pri, .vx-cta, .nav-cta, .preview-submit):hover {
+	background: var(--vx-action-hover);
+	transform: none;
+	box-shadow:
+		0 0 0 1px #E2521C,
+		0 0 0 4px rgba(255, 102, 51, 0.2),
+		inset 0 10px 12px rgba(255, 255, 255, 0.22);
+}
+.vx-page .btn-primary::before { display: none; }
+.vx-page :is(.business-hero__actions > a:not([data-signup-cta]), .btn-secondary, .price-btn.pbtn-sec) {
+	border: 1px solid var(--text);
+	background: var(--surface);
+	color: var(--text);
+	font-weight: 600;
+	box-shadow: none;
+}
+.vx-page :is(.business-hero__actions > a:not([data-signup-cta]), .btn-secondary, .price-btn.pbtn-sec):hover {
+	border-color: var(--text);
+	background: var(--surface2);
+	color: var(--text);
+	transform: none;
+}
+.vx-page .price-btn { min-height: 50px; font-size: 15px; }
+.vx-page .preview-submit { font-size: 15px; }
+.vx-page .nav-cta { font-size: 14px; font-weight: 700; padding: 9px 18px; }
+
+/* Pricing and the hero form on the kit's corners too: 4px on cards, fields,
+   badges and the billing switch; 8px on the frames around them. No lift on
+   hover (the kit's cards do not move). */
+.vx-page .pricing-billing-bar,
+.vx-page .pricing-plan-stage,
+.vx-page .preview-magnet-shell { border-radius: var(--vx-page-radius-sm); }
+.vx-page .pricing-billing-toggle,
+.vx-page .pricing-billing-toggle button,
+.vx-page .pricing-section-v2 .pricing-plan-card,
+.vx-page .price-badge,
+.vx-page .preview-magnet-shell input { border-radius: var(--vx-page-radius); }
+.vx-page .pricing-section-v2 .pricing-plan-card:hover { transform: none; }

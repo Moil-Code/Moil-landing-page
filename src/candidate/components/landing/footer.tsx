@@ -41,7 +41,7 @@ export default function CandidateFooter({
         ["Moil Business", lgQuery === "es" ? "/es/business" : "/business"],
         [
           copy("AI Business Tools", "Herramientas de IA"),
-          `${lgQuery === "es" ? "/es/business" : "/business"}#capabilities`,
+          `${lgQuery === "es" ? "/es/business" : "/business"}#crm`,
         ],
         [copy("Pricing Plans", "Planes y precios"), lgQuery === "es" ? "/es/business/pricing" : "/business/pricing"],
         [copy("Post a Job", "Publica un empleo"), lgQuery === "es" ? "/es/business" : "/business"],

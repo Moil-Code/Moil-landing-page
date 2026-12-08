@@ -19,6 +19,12 @@ export type EsTwin = {
 
 export const ES_TWIN_PAGES: readonly EsTwin[] = [
   { path: '/es/aliados', en: '/partners', reviewed: false },
+  // Product pages (2026-12-02): Spanish written alongside the English, not yet
+  // read by a native speaker.
+  { path: '/es/productos/crm', en: '/products/crm', reviewed: false },
+  { path: '/es/productos/dinero', en: '/products/money', reviewed: false },
+  { path: '/es/productos/plan-de-negocio', en: '/products/business-plan', reviewed: false },
+  { path: '/es/productos/moil-360', en: '/products/moil-360', reviewed: false },
 ];
 
 function twin(path: string): EsTwin {
