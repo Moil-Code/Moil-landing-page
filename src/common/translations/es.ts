@@ -532,7 +532,7 @@ export const es: TranslationKeys = {
       headlineHighlight: '',
       subheadline: pricingCopy.es.heroSub,
       subheadlineEmphasis: '',
-      annualSaving: 'Ahorra hasta 25% con facturación anual',
+      annualSaving: 'Ahorra 8 % con facturación anual',
       seeDetailed: 'Ver Precios Detallados',
       monthly: 'Mensual',
       annual: 'Anual',
@@ -546,7 +546,7 @@ export const es: TranslationKeys = {
         tagline: pricingCopy.es.professionalTagline,
         cta: 'Comenzar',
         monthlyPrice: '$25',
-        annualPrice: '$240',
+        annualPrice: '$275',
         annualOriginalPrice: '$300',
         features: [
           'La investigaci\u00f3n, el plan y los documentos',
@@ -565,7 +565,7 @@ export const es: TranslationKeys = {
         cta: 'Iniciar Market Pro',
         badge: 'MEJOR VALOR',
         monthlyPrice: '$75',
-        annualPrice: '$700',
+        annualPrice: '$825',
         annualOriginalPrice: '$900',
         features: [
           pricingCopy.es.marketProFeature,
